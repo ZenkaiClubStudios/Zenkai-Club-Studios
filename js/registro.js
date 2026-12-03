@@ -1,4 +1,4 @@
-// Registro de personajes. Cada archivo de data/personajes llama a registrarPersonajes().
+// Registro de personajes. Los datos llegan desde data/personajes.js.
 
 const STAT_NAMES = ["Fuerza", "Velocidad", "Stamina", "Potencial", "Precisión", "Durabilidad", "Inteligencia"];
 const LOGO_CLUB = "https://i.imgur.com/5Z7SpAw.png";
@@ -33,6 +33,15 @@ function crearPersonaje(creador, datos){
 function registrarPersonajes(creador, lista){
   if(!CREADORES.includes(creador)) CREADORES.push(creador);
   lista.forEach(datos => PERSONAJES.push({ creador: creador, datos: datos, id: datos.id }));
+}
+
+// Formato de data/personajes.js: una sola lista donde cada personaje dice su creador
+function cargarPersonajes(lista){
+  lista.forEach(d => {
+    const datos = Object.assign({}, d);
+    delete datos.creador;
+    registrarPersonajes(d.creador || "Otros", [datos]);
+  });
 }
 
 // Devuelve siempre una copia nueva (el Ki de Vacío modifica sus valores en vivo)

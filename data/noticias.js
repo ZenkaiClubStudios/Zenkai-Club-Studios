@@ -1,7 +1,6 @@
-// Noticias: la más nueva va primero.
-// Para publicar, agrega un bloque como este dentro de los corchetes:
-//
-//   { fecha: "AAAA-MM-DD", titulo: "Título", texto: "Contenido de la noticia." },
+// Noticias del sitio. Se publican desde el panel de administración.
+// La más nueva va primero. Formato JSON, una por línea:
+//   {"fecha":"AAAA-MM-DD","titulo":"Título","texto":"Contenido"}
 
 const NOTICIAS = [
 ];

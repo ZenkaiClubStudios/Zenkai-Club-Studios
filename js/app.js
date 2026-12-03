@@ -22,6 +22,7 @@ function leerRuta(){
 }
 
 function navegar(){
+  const primera = rutaActual === null;
   if(rutaActual !== null) scrolls[rutaActual] = window.scrollY;
   const volviendo = history.state !== null;
   if(volviendo) profundidad = history.state.d;
@@ -43,9 +44,11 @@ function navegar(){
   limpiar = typeof salida === "function" ? salida : null;
 
   botonAtras.hidden = !seccion;
+  document.body.dataset.vista = seccion || "inicio";
   document.querySelectorAll("[data-menu]").forEach(a =>
     a.toggleAttribute("data-activo", a.dataset.menu === (seccion === "p" ? "niveles" : seccion || "")));
   window.scrollTo(0, volviendo ? scrolls[rutaActual] || 0 : 0);
+  window.dispatchEvent(new CustomEvent("zk:vista", { detail: { seccion: seccion || "inicio", primera } }));
 }
 
 botonAtras.addEventListener("click", () => {
@@ -76,7 +79,18 @@ botonFx.addEventListener("click", () => {
   const activo = document.documentElement.classList.contains("sin-fx");
   ponerFx(activo);
   try { localStorage.setItem("zenkai-fx", activo ? "on" : "off"); } catch(e){}
+  window.dispatchEvent(new Event("zk:fx"));
 });
+
+// Botón de sonido
+const botonSonido = document.getElementById("son");
+function pintarSonido(){
+  botonSonido.textContent = "Sonido: " + (Sonido.activo() ? "ON" : "OFF");
+  botonSonido.setAttribute("aria-pressed", Sonido.activo());
+}
+botonSonido.addEventListener("click", () => { Sonido.poner(!Sonido.activo()); pintarSonido(); });
+window.addEventListener("zk:sonido", pintarSonido);
+pintarSonido();
 
 history.scrollRestoration = "manual";
 window.addEventListener("hashchange", navegar);

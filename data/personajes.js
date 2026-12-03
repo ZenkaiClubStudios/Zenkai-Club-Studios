@@ -1,0 +1,37 @@
+// Personajes del archivo. Se editan desde el panel de administración.
+// Un personaje por línea (formato JSON).
+// stats: Fuerza, Velocidad, Stamina, Potencial, Precisión, Durabilidad, Inteligencia
+cargarPersonajes([
+{"creador":"Kate","id":"001-la-bioandroide","name":"001 - La BioAndroide","stats":[76,75,78,89,85,94,42],"kiDimensional":4,"magia":{"active":false,"control":73,"tipo":"constante"}},
+{"creador":"Kate","id":"ely","name":"Ely","stats":[23,20,19,18,85,21,68],"kiDimensional":17,"magia":{"active":true,"control":87,"tipo":"destructiva"},"kiPuro":{"active":false,"tipo":"maligno","rango":"arcangel","pureza":0,"corrupcion":97}},
+{"creador":"Kate","id":"emilia","name":"Emilia","stats":[12,15,24,32,54,25,38],"kiDimensional":12,"magia":{"active":false,"control":73,"tipo":"constante"}},
+{"creador":"Kate","id":"helena","name":"Helena","stats":[42,57,54,32,54,73,38],"kiDimensional":8,"magia":{"active":true,"control":73,"tipo":"constante"}},
+{"creador":"Kate","id":"lu-la-reina-del-purgatorio","name":"Lu - La Reina del Purgatorio","stats":[93,92,87,45,93,91,43],"kiDimensional":3,"kiPurgatorio":98,"kiVacio":{"active":true,"carga":80,"nivelDestruccion":7},"magia":{"active":false,"control":73,"tipo":"constante"}},
+{"creador":"Kate","id":"pandora","name":"Pandora","stats":[74,82,91,78,51,92,36],"kiDimensional":2,"kiDemonio":10,"magia":{"active":false,"control":73,"tipo":"constante"}},
+{"creador":"Kate","id":"shu-la-ultima-angel","name":"Shu - La Ultima Angel","stats":[103,87,78,76,85,102,40],"kiDimensional":7,"magia":{"active":false,"control":73,"tipo":"constante"},"kiPuro":{"active":true,"tipo":"maligno","rango":"arcangel","pureza":0,"corrupcion":97}},
+{"creador":"Kate","id":"yummi-la-princesa-del-infierno","name":"Yummi - La Princesa del Infierno","stats":[158,145,201,180,94,174,39],"kiDimensional":4,"kiDemonio":96,"magia":{"active":false,"control":73,"tipo":"constante"}},
+{"creador":"Sam","id":"aether","name":"Aether","stats":[67,74,67,77,71,64,56],"kiDimensional":21},
+{"creador":"Sam","id":"fritz","name":"Fritz","stats":[67,71,82,46,57,67,59],"kiDimensional":2,"kiPurgatorio":83},
+{"creador":"Sam","id":"sam-helena","name":"Sam - Helena","stats":[57,67,60,43,64,77,45],"kiDimensional":3},
+{"creador":"Sam","id":"sam-xeno","name":"Sam Xeno","stats":[67,68,71,59,63,53,45],"kiDimensional":4},
+{"creador":"Sam","id":"sam-el-guerrero-maldito","name":"Sam - El Guerrero Maldito","stats":[57,62,65,67,75,57,42],"kiDimensional":2,"kiDemonio":87},
+{"creador":"Sam","id":"sam-humano","name":"Sam - Humano","stats":[15,17,26,21,64,11,36]},
+{"creador":"Sam","id":"yurik","name":"Yurik","stats":[76,74,80,46,75,57,41],"kiDimensional":1,"kiPurgatorio":76},
+{"creador":"Eco","id":"andras","name":"Andras","stats":[56,45,56,54,64,65,41],"kiDimensional":8,"magia":{"active":true,"control":64,"tipo":"constante"}},
+{"creador":"Eco","id":"astarot","name":"Astarot","stats":[67,65,74,56,66,57,47],"kiDimensional":32},
+{"creador":"Eco","id":"eco","name":"Eco","stats":[67,65,74,56,66,57,42],"kiDimensional":4},
+{"creador":"Eco","id":"ice-guardian-de-lu","name":"Ice - Guardian de Lu","stats":[87,82,78,43,76,85,32],"kiPurgatorio":76},
+{"creador":"Eco","id":"ryu-hijo-de-astarot","name":"Ryu - Hijo de Astarot","stats":[76,72,79,67,64,78,37],"kiDimensional":8},
+{"creador":"Spreen","id":"dante-el-guardian-del-tiempo","name":"Dante - El Guardian Del Tiempo","stats":[87,91,86,96,75,78,42],"kiDimensional":28},
+{"creador":"Spreen","id":"gon","name":"Gon","stats":[64,57,76,80,60,78,40],"kiDimensional":2},
+{"creador":"Spreen","id":"granola-oc-multiverso","name":"Granola - OC: Multiverso","stats":[87,60,71,86,98,78,39],"kiDimensional":2},
+{"creador":"Spreen","id":"gravedad-el-tercer-primordial","name":"Gravedad - El tercer Primordial","stats":[86,57,91,96,54,80,38],"kiDimensional":23},
+{"creador":"Spreen","id":"king-el-dios-corrupto","name":"King - El Dios Corrupto","stats":[83,74,76,85,61,78,41],"kiDimensional":2},
+{"creador":"Kj","id":"agathion","name":"Agathion","stats":[35,32,34,21,64,11,57],"kiDimensional":10,"magia":{"active":true,"control":83,"tipo":"constante"},"kiPuro":{"active":false,"tipo":"normal","rango":"angel","pureza":50,"corrupcion":25}},
+{"creador":"Kj","id":"dani-el-humano","name":"Dani - El humano","stats":[23,27,14,25,57,23,31],"magia":{"active":false,"control":83,"tipo":"constante"},"kiPuro":{"active":false,"tipo":"normal","rango":"angel","pureza":50,"corrupcion":25}},
+{"creador":"Kj","id":"kai","name":"Kai","stats":[67,68,75,53,35,55,31],"kiDimensional":3,"magia":{"active":false,"control":83,"tipo":"constante"},"kiPuro":{"active":false,"tipo":"normal","rango":"angel","pureza":50,"corrupcion":25}},
+{"creador":"Bauti","id":"bauti","name":"Bauti","stats":[71,73,74,76,68,75,32],"kiDimensional":2,"magia":{"active":false,"control":83,"tipo":"constante"},"kiPuro":{"active":true,"tipo":"normal","rango":"angel","pureza":82,"corrupcion":25}},
+{"creador":"Bauti","id":"rock","name":"Rock","stats":[64,55,63,55,67,74,32],"kiDimensional":2,"magia":{"active":false,"control":83,"tipo":"constante"},"kiPuro":{"active":true,"tipo":"normal","rango":"angel","pureza":64,"corrupcion":25}},
+{"creador":"Roku","id":"roku","name":"Roku","stats":[76,67,87,76,64,88,43]},
+{"creador":"Otros","id":"tai-long","name":"Tai Long","stats":[58,59,65,70,63,64,43],"kiVacio":{"active":true,"carga":80,"nivelDestruccion":7},"magia":{"active":false,"control":70,"tipo":"constante"}}
+]);

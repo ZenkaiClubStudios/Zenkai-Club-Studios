@@ -1,21 +1,9 @@
-// Vistas: inicio, niveles de poder, noticias
+// Vistas: niveles de poder y noticias (el inicio está en consola.js)
 
 function htmlAvatar(p, clase){
   const iniciales = p.name.replace(/[^\p{L}\p{N} ]/gu, "").trim().slice(0, 2).toUpperCase();
-  return '<span class="' + clase + '" data-iniciales="' + esc(iniciales) + '"><img src="' + esc(p.logoPath) + '" alt="" loading="lazy" onload="this.parentNode.classList.add(\'con-img\')" onerror="this.remove()"></span>';
-}
-
-function vistaInicio(app){
-  document.title = "⚜ Zenkai Club Studios ⚜";
-  const n = NOTICIAS.length;
-  app.innerHTML =
-    '<section class="portada"><p class="saludo">// bienvenido a la red</p>' +
-    '<h1 class="titulo-glitch" data-texto="ZENKAI CLUB STUDIOS">ZENKAI CLUB STUDIOS</h1>' +
-    "<p class=\"lema\">Archivo del Multiverso. Elige a dónde quieres entrar.</p></section>" +
-    '<nav class="accesos">' +
-      '<a class="acceso" href="#/niveles"><span class="acceso-num">01</span><h2>Niveles de poder</h2><p>' + PERSONAJES.length + " personajes · " + CREADORES.length + " creadores</p><span class=\"acceso-ir\">Entrar ›</span></a>" +
-      '<a class="acceso acceso-alt" href="#/noticias"><span class="acceso-num">02</span><h2>Noticias</h2><p>' + (n ? "Última: " + esc(NOTICIAS[0].titulo) : "Aún no hay publicaciones") + '</p><span class="acceso-ir">Entrar ›</span></a>' +
-    "</nav>";
+  const propia = p.logoPath === LOGO_CLUB ? "" : " propia";   // el logo del club gira; las fotos propias no
+  return '<span class="' + clase + propia + '" data-iniciales="' + esc(iniciales) + '"><img src="' + esc(p.logoPath) + '" alt="" loading="lazy" onload="this.parentNode.classList.add(\'con-img\')" onerror="this.remove()"></span>';
 }
 
 const filtro = { texto: "" };

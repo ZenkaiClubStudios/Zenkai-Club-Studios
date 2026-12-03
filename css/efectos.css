@@ -29,6 +29,63 @@
 /* Botón "FX: OFF" y preferencia del sistema de reducir movimiento */
 .sin-fx *, .sin-fx *::before, .sin-fx *::after{ animation:none !important; transition:none !important; }
 .sin-fx .titulo-glitch::after{ display:none; }
+.sin-fx .cinta-pista{ transform:none; }
 @media (prefers-reduced-motion:reduce){
   *, *::before, *::after{ animation:none !important; transition:none !important; }
+}
+
+/* ---------- Capa de movimiento ---------- */
+#lluvia{ position:fixed; inset:0; width:100%; height:100%; z-index:-1; opacity:.2; pointer-events:none; image-rendering:pixelated; }
+.modo-matrix #lluvia{ opacity:.75; }
+/* líneas de pantalla (fijas) y una franja que baja */
+html::after{ content:""; position:fixed; inset:0; z-index:60; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 4px); }
+html::before{ content:""; position:fixed; left:0; right:0; top:0; height:130px; z-index:60; pointer-events:none; opacity:.55;
+  background:linear-gradient(transparent, rgba(0,240,255,.07), transparent); transform:translateY(-140px); animation:escaneo 8s linear infinite; }
+@keyframes escaneo{ to{ transform:translateY(105vh); } }
+
+/* Letras alienígenas: el símbolo se pinta encima de la letra real */
+zk-l.al{ position:relative; color:transparent !important; -webkit-text-fill-color:transparent !important; text-shadow:none !important; }
+zk-l.al::after{ content:attr(data-g); position:absolute; left:50%; top:0; transform:translateX(-50%); font-family:"Zenkai Alien"; font-weight:400; font-size:.94em; line-height:inherit; letter-spacing:0;
+  color:var(--alien, #ff6a2b); -webkit-text-fill-color:var(--alien, #ff6a2b); }
+
+/* Entrada de cada pantalla */
+#app.entra{ animation:entrar .42s cubic-bezier(.2,.8,.2,1); }
+@keyframes entrar{ 0%{ opacity:0; transform:translateY(14px) skewX(-3deg); } 45%{ opacity:1; transform:translateX(-7px) skewX(1.5deg); } 70%{ transform:translateX(4px); } 100%{ transform:none; } }
+.entra .rejilla .tarjeta:nth-child(-n+8), .entra .noticia:nth-child(-n+6){ animation:llegar .45s ease-out both; }
+.entra .tarjeta:nth-child(2){ animation-delay:.05s; } .entra .tarjeta:nth-child(3){ animation-delay:.1s; } .entra .tarjeta:nth-child(4){ animation-delay:.15s; }
+.entra .tarjeta:nth-child(5){ animation-delay:.2s; } .entra .tarjeta:nth-child(6){ animation-delay:.25s; } .entra .tarjeta:nth-child(7){ animation-delay:.3s; } .entra .tarjeta:nth-child(8){ animation-delay:.35s; }
+.entra .hud .monitor{ animation:desplegar .55s ease-out both; }
+.entra .col-centro .monitor{ animation-delay:.12s; } .entra .col-der .monitor{ animation-delay:.24s; }
+@keyframes llegar{ from{ opacity:0; transform:translateX(-26px); } }
+@keyframes desplegar{ 0%{ opacity:0; transform:scaleY(.04); } 40%{ opacity:1; } 100%{ transform:none; } }
+.ficha.nueva .radar polygon, .ficha.nueva .radar .r-punto{ transform-box:view-box; transform-origin:240px 190px; animation:desde-centro .9s cubic-bezier(.2,.9,.25,1.2) both; }
+@keyframes desde-centro{ from{ transform:scale(0) rotate(-40deg); opacity:0; } }
+.ficha.nueva .stats .stat-bar i{ animation:llenar .9s ease-out; }
+.ficha.nueva > section, .ficha.nueva > div, .ficha.nueva .rejilla-ki > div{ animation:llegar .55s ease-out both; animation-delay:.18s; }
+
+.barrido{ position:fixed; inset:0; z-index:55; pointer-events:none; visibility:hidden; }
+.barrido i{ position:absolute; left:0; width:100%; opacity:0; }
+.barrido i:nth-child(1){ top:18%; height:7vh; background:rgba(0,240,255,.32); }
+.barrido i:nth-child(2){ top:47%; height:2vh; background:rgba(252,238,10,.6); }
+.barrido i:nth-child(3){ top:69%; height:11vh; background:rgba(255,43,214,.26); }
+.barrido.activo{ visibility:visible; animation:ocultar .36s forwards; }
+.barrido.activo i{ animation:franja .34s steps(5) forwards; }
+.barrido.activo i:nth-child(2){ animation-direction:reverse; }
+@keyframes franja{ 0%{ opacity:1; transform:translateX(-60%); } 60%{ opacity:.8; transform:translateX(25%) scaleY(.4); } 100%{ opacity:0; transform:translateX(70%); } }
+@keyframes ocultar{ 99%{ visibility:visible; } 100%{ visibility:hidden; } }
+
+/* Transmisión interceptada */
+.intercepto{ position:fixed; right:16px; bottom:16px; z-index:50; width:min(330px, calc(100% - 32px)); background:rgba(9,7,22,.97); border:1px solid var(--rango, var(--cian)); animation:aparecer .35s ease-out; }
+.intercepto a{ display:flex; flex-direction:column; gap:2px; padding:11px 38px 12px 14px; text-decoration:none; color:var(--texto); }
+.intercepto small{ font:700 10px var(--titulo); letter-spacing:2px; text-transform:uppercase; color:#ff6a2b; }
+.intercepto strong{ font-size:19px; line-height:1.2; }
+.intercepto span{ font-size:14px; color:var(--rango, var(--cian)); font-weight:700; }
+.intercepto button{ position:absolute; top:4px; right:6px; font:700 20px var(--cuerpo); color:var(--suave); background:none; border:0; cursor:pointer; padding:4px 8px; }
+@keyframes aparecer{ from{ opacity:0; transform:translateX(40px) scaleY(.1); } }
+
+html.sin-fx::before, html.sin-fx::after{ display:none; }
+.sin-fx .barrido, .sin-fx #lluvia{ display:none; }
+.sin-fx .acceso::after, .sin-fx .haz{ display:none; }
+@media (prefers-reduced-motion:reduce){
+  html::before, .barrido, #lluvia, .acceso::after{ display:none; }
 }

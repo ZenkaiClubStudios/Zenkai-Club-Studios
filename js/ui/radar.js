@@ -5,7 +5,7 @@ const ARCOIRIS = ["#ff00ff", "#ff0080", "#ffb400", "#00ffff", "#0080ff", "#8000f
 function dibujarRadar(lienzo, pie, etiquetas, series, ocultas){
   const W = 480, H = 380, cx = W / 2, cy = H / 2, R = 140;
   const visibles = series.filter(s => !ocultas.has(s.label));
-  const mayor = Math.max(100, ...visibles.flatMap(s => s.data));
+  const mayor = Math.max(100, ...visibles.flatMap(s => s.data).filter(Number.isFinite));
   const paso = mayor <= 100 ? 20 : Math.pow(10, Math.floor(Math.log10(mayor))) / 2;
   const tope = Math.ceil(mayor / paso) * paso;
   const punto = (i, r) => {
@@ -27,7 +27,7 @@ function dibujarRadar(lienzo, pie, etiquetas, series, ocultas){
     const stops = s.arcoiris ? ARCOIRIS : s.fill;
     defs += '<linearGradient id="rg' + n + '" x1="0" y1="0" x2="1" y2="1">' +
       stops.map((c, j) => '<stop offset="' + (stops.length < 2 ? 0 : j / (stops.length - 1)) + '" stop-color="' + c + '"' + (s.arcoiris ? ' stop-opacity=".4"' : "") + "/>").join("") + "</linearGradient>";
-    const puntos = s.data.map((v, i) => xy(i, R * Math.max(0, v) / tope));
+    const puntos = s.data.map((v, i) => xy(i, R * Math.max(0, Number(v) || 0) / tope));
     const color = s.arcoiris ? "#fff" : s.color;
     cuerpo += '<polygon points="' + puntos.join(" ") + '" fill="url(#rg' + n + ')" stroke="' + color + '" stroke-width="' + (s.arcoiris ? 4 : s.width) + '" stroke-dasharray="' + (s.dash || "") + '" stroke-linejoin="round"/>';
     cuerpo += puntos.map((pt, i) => {

@@ -2,7 +2,7 @@
 
 function seriesRadar(p, e){
   const series = [];
-  const por = fn => p.stats.map(([nombre, v]) => fn(nombre, v));
+  const por = fn => p.stats.map(([nombre, v]) => v === "??" ? v : fn(nombre, v));
   const esInt = n => n === "Inteligencia";
 
   if(e.hasVoid){

@@ -63,8 +63,11 @@ function calcularFicha(p){
     return { nombre, valor, rango, oculto };
   });
 
+  if(p.stats.some(s => s[1] === "??")) desconocidos = true;   // base sin medir: no hay promedio
+
   let promedio;
-  if(e.hasSpirit && p.kiEspiritual.tipo === "entidad") promedio = calculateEntityAverage(p.stats, p.kiEspiritual);
+  if(p.stats.some(s => s[1] === "??")) promedio = "??";
+  else if(e.hasSpirit && p.kiEspiritual.tipo === "entidad") promedio = calculateEntityAverage(p.stats, p.kiEspiritual);
   else if(desconocidos) promedio = "??";
   else promedio = calculateWeightedAverage(p, p.stats, e.kiBoost, e.demonBoost, e.purgBoost, e.voidBoost, e.hasVoid, e.pureBoost);
 

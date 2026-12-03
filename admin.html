@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Esta página maneja tu llave: solo carga archivos propios y solo habla con GitHub -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data: blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Panel · Zenkai Club Studios</title>
+  <meta name="theme-color" content="#07060f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/ficha.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+  <header class="cabecera">
+    <a href="./index.html" class="marca">⚜ ZENKAI<span> PANEL DE CONTROL</span></a>
+    <nav class="menu">
+      <a href="./index.html" target="_blank" rel="noopener">Ver sitio</a>
+    </nav>
+    <button type="button" id="salir" class="btn btn-fx" hidden>Cerrar panel</button>
+  </header>
+  <main id="panel"></main>
+  <div id="pendientes" class="pendientes" hidden></div>
+  <noscript><p style="padding:2rem">Esta página necesita JavaScript.</p></noscript>
+
+  <script src="js/registro.js" defer></script>
+  <script src="js/motor/rangos.js" defer></script>
+  <script src="js/motor/energias/dimensional.js" defer></script>
+  <script src="js/motor/energias/demonio.js" defer></script>
+  <script src="js/motor/energias/purgatorio.js" defer></script>
+  <script src="js/motor/energias/vacio.js" defer></script>
+  <script src="js/motor/energias/puro.js" defer></script>
+  <script src="js/motor/energias/espiritual.js" defer></script>
+  <script src="js/motor/promedio.js" defer></script>
+  <script src="js/motor/ficha.js" defer></script>
+  <script src="js/motor/radar-datos.js" defer></script>
+  <script src="js/motor/comparativa.js" defer></script>
+  <script src="js/ui/paneles.js" defer></script>
+  <script src="js/ui/radar.js" defer></script>
+  <script src="js/admin/datos.js" defer></script>
+  <script src="js/admin/github.js" defer></script>
+  <script src="js/admin/panel.js" defer></script>
+</body>
+</html>

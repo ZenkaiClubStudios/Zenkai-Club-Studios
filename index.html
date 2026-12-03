@@ -11,9 +11,11 @@
   <link rel="stylesheet" href="css/ficha.css">
   <link rel="stylesheet" href="css/ki.css">
   <link rel="stylesheet" href="css/efectos.css">
+  <link rel="stylesheet" href="css/consola.css">
   <link rel="stylesheet" href="css/carga.css">
 </head>
 <body>
+  <script src="js/sonido.js"></script>
   <script src="js/carga.js"></script>
   <header class="cabecera">
     <button type="button" id="atras" class="btn" hidden>‹ Atrás</button>
@@ -23,6 +25,7 @@
       <a href="#/niveles" data-menu="niveles">Niveles</a>
       <a href="#/noticias" data-menu="noticias">Noticias</a>
     </nav>
+    <button type="button" id="son" class="btn btn-fx" title="Activar o silenciar el sonido">Sonido: ON</button>
     <button type="button" id="fx" class="btn btn-fx" title="Activar o desactivar animaciones">FX: ON</button>
   </header>
   <main id="app"></main>
@@ -42,22 +45,18 @@
   <script src="js/motor/radar-datos.js" defer></script>
   <script src="js/motor/comparativa.js" defer></script>
 
-  <!-- Datos: para un creador nuevo, agrega aquí su archivo -->
-  <script src="data/personajes/kate.js" defer></script>
-  <script src="data/personajes/sam.js" defer></script>
-  <script src="data/personajes/eco.js" defer></script>
-  <script src="data/personajes/spreen.js" defer></script>
-  <script src="data/personajes/kj.js" defer></script>
-  <script src="data/personajes/bauti.js" defer></script>
-  <script src="data/personajes/roku.js" defer></script>
-  <script src="data/personajes/otros.js" defer></script>
+  <!-- Datos: se editan desde el panel de administración -->
+  <script src="data/personajes.js" defer></script>
   <script src="data/noticias.js" defer></script>
 
   <!-- Interfaz -->
   <script src="js/ui/paneles.js" defer></script>
   <script src="js/ui/radar.js" defer></script>
+  <script src="js/alien.js" defer></script>
+  <script src="js/ambiente.js" defer></script>
   <script src="js/vistas/menu.js" defer></script>
   <script src="js/vistas/ficha.js" defer></script>
+  <script src="js/vistas/consola.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

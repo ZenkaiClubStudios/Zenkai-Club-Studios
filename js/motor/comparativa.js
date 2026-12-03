@@ -102,7 +102,7 @@ function nivelAmenaza(p, lista, dominante){
 }
 
 function calcularComparativa(p){
-  if(p.kiEspiritual.active && !p.kiVacio.active) return { desconocida: true };
+  if((p.kiEspiritual.active && !p.kiVacio.active) || p.stats.some(s => s[1] === "??")) return { desconocida: true };
   const lista = listaKi(p);
   const dominante = lista.reduce((a, b) => b.valor > a.valor ? b : a);
   let descripcion = KI_TIPOS[dominante.tipo];

@@ -4,6 +4,7 @@
 @font-face{ font-family:"Orbitron"; font-weight:900; font-display:swap; src:url(../assets/fuentes/orbitron-latin-900-normal.woff2) format("woff2"); }
 @font-face{ font-family:"Rajdhani"; font-weight:500; font-display:swap; src:url(../assets/fuentes/rajdhani-latin-500-normal.woff2) format("woff2"); }
 @font-face{ font-family:"Rajdhani"; font-weight:600; font-display:swap; src:url(../assets/fuentes/rajdhani-latin-600-normal.woff2) format("woff2"); }
+@font-face{ font-family:"Zenkai Alien"; font-display:swap; src:url(../assets/fuentes/zenkai-alien.woff2) format("woff2"); }
 @font-face{ font-family:"Rajdhani"; font-weight:700; font-display:swap; src:url(../assets/fuentes/rajdhani-latin-700-normal.woff2) format("woff2"); }
 
 :root{
@@ -61,5 +62,6 @@ main{ width:min(1180px, 100% - 32px); margin:0 auto; padding:24px 0 80px; }
   .marca span{ display:none; }
   .cabecera{ gap:8px; }
   .menu{ order:5; width:100%; margin-left:0; justify-content:space-between; }
-  .btn-fx{ margin-left:auto; }
+  #son{ margin-left:auto; }
+  .btn-fx{ padding:9px 10px; }
 }

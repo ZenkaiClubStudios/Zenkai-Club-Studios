@@ -93,6 +93,21 @@ function vistaFicha(app, id){
 
   pintar();
 
+  // Entrada: el gráfico se despliega y el promedio sube desde cero
+  const ficha = app.querySelector(".ficha");
+  let cuadro = 0;
+  if(!Alien.quieto()){
+    ficha.classList.add("nueva");
+    const meta = Number(cache.promedio), cifra = s("promedio"), t0 = performance.now();
+    if(Number.isFinite(meta)) (function subir(ahora){
+      if(cache.promedio !== String(meta)) return;          // el valor cambió: manda pintar()
+      const k = Math.min(1, Math.max(0, (ahora - t0) / 900));
+      cifra.textContent = String(Math.round(meta * (1 - Math.pow(1 - k, 3))));
+      if(k < 1) cuadro = requestAnimationFrame(subir);
+    })(t0);
+  }
+  const quitar = setTimeout(() => ficha.classList.remove("nueva"), 1100);
+
   // El Ki de Vacío se drena una vez por segundo
   let reloj = null;
   if(p.kiVacio.active){
@@ -104,5 +119,5 @@ function vistaFicha(app, id){
       pintar();
     }, 1000);
   }
-  return () => clearInterval(reloj);
+  return () => { clearInterval(reloj); clearTimeout(quitar); cancelAnimationFrame(cuadro); };
 }

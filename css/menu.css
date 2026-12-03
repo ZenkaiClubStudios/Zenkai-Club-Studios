@@ -1,24 +1,7 @@
-/* Inicio, listado de personajes y noticias */
-.portada{ text-align:center; padding:6vh 0 4vh; }
-.saludo{ font:600 14px var(--cuerpo); letter-spacing:4px; text-transform:uppercase; color:var(--cian); margin:0 0 10px; }
+/* Títulos, listado de personajes y noticias (el inicio está en consola.css) */
 .titulo-glitch{ position:relative; display:inline-block; font-weight:900; font-size:clamp(28px, 6.4vw, 66px); letter-spacing:3px; color:#fff; text-shadow:3px 0 var(--magenta), -3px 0 var(--cian); }
 .titulo-glitch::after{ content:attr(data-texto); position:absolute; inset:0; color:var(--amarillo); text-shadow:none; opacity:0; clip-path:inset(40% 0 38% 0); animation:corte 6s steps(1) infinite; }
 @keyframes corte{ 0%,92%,100%{ opacity:0; transform:none; } 93%{ opacity:1; transform:translateX(-8px); } 95%{ opacity:1; transform:translateX(7px); } 97%{ opacity:0; } }
-.lema{ color:var(--suave); font-size:19px; margin:14px 0 0; }
-
-.accesos{ display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:20px; max-width:820px; margin:0 auto; }
-.acceso{ --c:var(--cian); position:relative; display:block; text-decoration:none; color:var(--texto); background:var(--c); padding:2px;
-  clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px); transition:transform .18s; }
-.acceso::before{ content:""; position:absolute; inset:2px; background:var(--panel); clip-path:inherit; transition:opacity .18s; }
-.acceso:hover{ transform:translateY(-4px); }
-.acceso:hover::before{ opacity:.86; }
-.acceso-alt{ --c:var(--magenta); }
-.acceso > *{ position:relative; display:block; margin:0; padding:0 24px; }
-.acceso-num{ font:700 12px var(--titulo); color:var(--c); padding-top:22px !important; }
-.acceso h2{ font-size:22px; margin-top:34px; text-transform:uppercase; }
-.acceso p{ color:var(--suave); margin-top:6px; }
-.acceso-ir{ font:700 12px var(--titulo); letter-spacing:2px; text-transform:uppercase; color:var(--c); padding-top:18px !important; padding-bottom:22px !important; text-align:right; }
-
 .titulo-vista{ font-size:clamp(22px, 4vw, 34px); text-transform:uppercase; letter-spacing:3px; margin-bottom:18px; text-shadow:2px 0 var(--magenta), -2px 0 var(--cian); }
 .filtros{ display:flex; flex-direction:column; gap:12px; margin-bottom:8px; }
 #buscar{ width:100%; max-width:420px; font:600 17px var(--cuerpo); color:var(--texto); background:var(--panel); border:1px solid var(--linea); border-left:3px solid var(--cian); padding:11px 14px; }
@@ -48,6 +31,8 @@
 .mini img, .avatar img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
 .con-img::before{ content:none; }
 .avatar img{ animation:girar 10s linear infinite; }
+.propia img{ object-fit:cover; border-radius:50%; }
+.avatar.propia img{ animation:none; border:2px solid var(--cian); }
 
 .noticia{ margin-bottom:14px; }
 .noticia small{ color:var(--cian); font-weight:700; letter-spacing:2px; }

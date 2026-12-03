@@ -12,26 +12,59 @@
   const capa = document.createElement("div");
   capa.id = "carga";
   capa.setAttribute("aria-label", "Cargando Zenkai Club Studios");
-  capa.innerHTML = '<canvas aria-hidden="true"></canvas><button type="button">Saltar ›</button>';
+  const conSonido = typeof Sonido !== "undefined" && Sonido.activo();
+  capa.innerHTML = '<canvas aria-hidden="true"></canvas>' +
+    (conSonido ? '<div class="puerta"><button type="button" class="conectar">▶ Iniciar conexión</button>' +
+      '<p>haz clic o pulsa una tecla · con sonido</p><button type="button" class="mudo">entrar sin sonido</button></div>' : "") +
+    '<button type="button" class="saltar">Saltar ›</button>';
+  if(conSonido) capa.classList.add("esperando");
   document.body.appendChild(capa);
   document.documentElement.classList.add("cargando");
 
   const lienzo = capa.querySelector("canvas");
   const ctx = lienzo.getContext("2d");
   let terminado = false;
+  let esperando = conSonido;              // el navegador pide un gesto antes de sonar
+  const avisar = () => window.dispatchEvent(new Event("zk:listo"));
+  const sonar = (n, v) => { if(typeof Sonido !== "undefined") Sonido.tocar(n, v); };
 
   function terminar(){
     if(terminado) return;
     terminado = true;
-    window.removeEventListener("keydown", saltar, true);
+    window.removeEventListener("keydown", tecla, true);
     window.removeEventListener("resize", acomodar);
     document.documentElement.classList.remove("cargando");
     capa.classList.add("saliendo");
+    sonar("transicion");
     setTimeout(() => capa.remove(), 500);
+    avisar();
   }
-  function saltar(ev){ ev.preventDefault(); terminar(); }
-  capa.addEventListener("click", terminar);
-  window.addEventListener("keydown", saltar, true);
+  function conectar(){
+    if(!esperando) return;
+    esperando = false;
+    capa.classList.remove("esperando");
+    const puerta = capa.querySelector(".puerta");
+    if(puerta) puerta.remove();
+    if(typeof Sonido !== "undefined") Sonido.desbloquear();
+    sonar("entrada");
+    inicio = null; ultimo = -100;
+  }
+  function tecla(ev){
+    // Atajos del navegador (F5, Ctrl+R, Tab...) siguen funcionando
+    if(ev.ctrlKey || ev.metaKey || ev.altKey || /^(F\d+|Tab|Shift|Control|Alt|Meta|CapsLock)$/.test(ev.key)) return;
+    if(document.activeElement && document.activeElement.className === "mudo" && (ev.key === "Enter" || ev.key === " ")) return;
+    ev.preventDefault();
+    esperando ? conectar() : terminar();
+  }
+  capa.addEventListener("click", ev => {
+    if(ev.target.classList.contains("mudo")){
+      Sonido.poner(false);
+      window.dispatchEvent(new Event("zk:sonido"));
+      return conectar();
+    }
+    esperando ? conectar() : terminar();
+  });
+  window.addEventListener("keydown", tecla, true);
   if(!ctx) return terminar();
 
   // ---------- Alfabeto alienígena ----------
@@ -198,6 +231,7 @@
     textos.forEach(tx => dibujarTexto(tx, p, ms));
 
     // barra de traducción
+    if(esperando){ ctx.restore(); return; }
     const avance = Math.min(1, p / .92), total = Math.min(520, W - 2 * m - 20), n = 28, y = H - 78;
     for(let i = 0; i < n; i++){
       ctx.fillStyle = i < avance * n ? acento : "rgba(255,255,255,.09)";
@@ -215,6 +249,7 @@
     }
   }
 
+  var inicio = null, ultimo = -100;
   acomodar();
   window.addEventListener("resize", acomodar);
   if(document.fonts){
@@ -222,16 +257,24 @@
       .then(() => { if(!terminado) acomodar(); }).catch(() => {});
   }
 
-  let inicio = null, ultimo = -100;
+  let pitido = 0, hitos = 0;
+  function sonorizar(ms){
+    const p = ms / DURACION;
+    if(p < .68 && ms - pitido > 170){ pitido = ms; sonar("dato", p); }
+    if(hitos === 0 && p > .45){ hitos = 1; sonar("glitch"); }
+    if(hitos === 1 && p > .72){ hitos = 2; sonar("acceso"); }
+  }
   function cuadro(ahora){
     if(terminado) return;
     if(inicio === null) inicio = ahora;
     const ms = ahora - inicio;
     if(ms - ultimo >= 32){                                        // ~30 cuadros por segundo bastan
       ultimo = ms;
-      try { dibujar(ms); } catch(e){ console.error(e); return terminar(); }
+      // mientras espera el clic, la señal queda congelada en idioma alienígena
+      try { dibujar(esperando ? DURACION * .12 + (ms % 900) * .02 : ms); } catch(e){ console.error(e); return terminar(); }
+      if(!esperando) sonorizar(ms);
     }
-    if(ms >= DURACION + 450) return terminar();
+    if(!esperando && ms >= DURACION + 450) return terminar();
     requestAnimationFrame(cuadro);
   }
   requestAnimationFrame(cuadro);

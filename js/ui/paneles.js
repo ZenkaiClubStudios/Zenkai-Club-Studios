@@ -39,6 +39,7 @@ function panelCognitivo(p, f){
   if(e.hasSpirit && p.kiEspiritual.tipo === "entidad")
     return panel("cognitive-profile high-intelligence", '<h3>🌑 Perfil de La Entidad</h3><p>' + getEntityCognitiveAnalysis() + '</p>');
 
+  if(f.filas.some(x => x.nombre === "Inteligencia" && x.oculto)) return "";
   const analisis = getCognitiveAnalysis(f.intFinal, getRank(f.intFinal).letter);
   if(!analisis) return "";
   const alta = f.intFinal >= 67;

@@ -37,5 +37,6 @@ cargarPersonajes([
 {"creador":"Marcos","id":"markos-protector-de-la-ruina","name":"Markos - Protector de la Ruina","stats":[34,23,22,19,74,25,46],"kiDimensional":14,"magia":{"active":true,"control":92,"tipo":"constante"}},
 {"creador":"Marcos","id":"buter-guardian-de-lu","name":"Buter - Guardian de lu","stats":[89,87,79,37,97,86,40],"kiPurgatorio":76},
 {"creador":"Max","id":"max","name":"Max","stats":[74,68,80,76,65,80,43]},
+{"creador":"Tomaz","id":"tomaz","name":"Tomaz","stats":[74,60,90,75,60,90,40]},
 {"creador":"Otros","id":"tai-long","name":"Tai Long","stats":[58,59,65,70,63,64,43],"kiVacio":{"active":true,"carga":80,"nivelDestruccion":7},"magia":{"active":false,"control":70,"tipo":"constante"}}
 ]);

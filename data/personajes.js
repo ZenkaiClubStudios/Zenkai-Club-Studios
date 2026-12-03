@@ -39,5 +39,6 @@ cargarPersonajes([
 {"creador":"Max","id":"max","name":"Max","stats":[74,68,80,76,65,80,43]},
 {"creador":"Tomaz","id":"tomaz","name":"Tomaz","stats":[74,60,90,75,60,90,40]},
 {"creador":"Nexux","id":"nexux","name":"Nexux","stats":[70,65,85,74,70,83,40]},
+{"creador":"Nexux","id":"shin","name":"Shin","stats":[96,84,96,80,83,90,40]},
 {"creador":"Otros","id":"tai-long","name":"Tai Long","stats":[58,59,65,70,63,64,43],"kiVacio":{"active":true,"carga":80,"nivelDestruccion":7},"magia":{"active":false,"control":70,"tipo":"constante"}}
 ]);

@@ -9,7 +9,8 @@ const KI_TIPOS = {
   "void": "Consecuencia de absorber energía residual tras la destrucción de una dimensión. Denso como un agujero negro.",
   "pure": "Ki de la raza angelical. Solo se percibe por aquellos con corazón bueno y puro. Brilla como luz blanca y poco densa.",
   "pure-maligno": "Ki Puro corrompido por tristeza, rencor o venganza. Un regalo de La Presentadora que vuelve al portador agresivo e inestable.",
-  "pure-purgatory": "Ki Puro nacido de la felicidad. Más resplandeciente que el Ki Puro normal."
+  "pure-purgatory": "Ki Puro nacido de la felicidad. Más resplandeciente que el Ki Puro normal.",
+  "dorado": "Aura de oro que despierta Ki Dimensional en el cuerpo del portador y lo reclama como propio, potenciando fuerza, velocidad y resistencia."
 };
 
 function barrasKi(p){
@@ -20,7 +21,9 @@ function barrasKi(p){
     base, extra: total - base, clase, etiqueta,
     pctBase: (base / total) * 100, pctExtra: ((total - base) / total) * 100
   });
-  const prom = (kb, db, pb, vb, v, pu) => calculateWeightedAverage(p, p.stats, kb, db, pb, vb, v, pu);
+  const dorado = doradoActivo(p);
+  const oro = dorado ? p.poderDorado.porcentaje : 0;
+  const prom = (kb, db, pb, vb, v, pu) => calculateWeightedAverage(p, p.stats, kb, db, pb, vb, v, pu, oro);
 
   const hayKi = hasVoid || p.kiDimensional >= 5 || p.kiDemonio >= 5 || p.kiPurgatorio >= 5 || hasPure;
   if(!hayKi) return [{ base, soloBase: true, etiqueta: "Base" }];
@@ -35,7 +38,8 @@ function barrasKi(p){
   const pur = () => p.kiPurgatorio >= 5 ? calculatePurgatoryBoost(p.kiPurgatorio) : 0;
 
   if(p.kiDimensional >= 5)
-    barras.push(barra(prom(calculateKiBoost(p.kiDimensional, p.magia), 0, 0, 0, false, 0), "ki-boost-dimensional", "Ki Dimensional<br>(" + p.kiDimensional + "%)"));
+    barras.push(barra(prom(calculateKiBoost(p.kiDimensional, p.magia), 0, 0, 0, false, 0), dorado ? "ki-boost-dorado" : "ki-boost-dimensional",
+      (dorado ? "<s>Ki Dimensional</s><br>Poder Dorado" : "Ki Dimensional") + "<br>(" + p.kiDimensional + "%)"));
   if(p.kiDemonio >= 5)
     barras.push(barra(prom(dim(), calculateDemonBoost(p.kiDemonio), 0, 0, false, 0), "ki-boost-demon", "Ki de Demonio<br>(" + p.kiDemonio + "%)"));
   if(p.kiPurgatorio >= 5)
@@ -52,12 +56,14 @@ function barrasKi(p){
 function listaKi(p){
   const hasVoid = !!p.kiVacio.active;
   const hasPure = !!p.kiPuro.active;
+  const dorado = doradoActivo(p);
   const esMago = p.magia.active && p.kiDimensional >= 5;
   const sinNada = p.kiDimensional < 5 && p.kiDemonio < 5 && p.kiPurgatorio < 5 && !hasVoid && !hasPure && !p.magia.active;
   const lista = [{ tipo: "base", valor: sinNada ? 100 : 0, nombre: "Estado Base" }];
 
-  if(esMago) lista.push({ tipo: "magic", valor: p.kiDimensional * (1 + (p.magia.control / 100) * 0.5), nombre: "Ki Dimensional/Magia", mago: true });
-  else if(p.kiDimensional >= 5) lista.push({ tipo: "dimensional", valor: p.kiDimensional, nombre: "Ki Dimensional" });
+  if(esMago) lista.push({ tipo: "magic", valor: p.kiDimensional * (1 + (p.magia.control / 100) * 0.5), nombre: (dorado ? NOMBRE_DORADO : "Ki Dimensional") + "/Magia", mago: true });
+  else if(p.kiDimensional >= 5 && !dorado) lista.push({ tipo: "dimensional", valor: p.kiDimensional, nombre: "Ki Dimensional" });
+  if(dorado) lista.push({ tipo: "dorado", valor: Math.max(p.kiDimensional, p.poderDorado.porcentaje), nombre: NOMBRE_DORADO });
   if(p.kiDemonio >= 5) lista.push({ tipo: "demon", valor: p.kiDemonio, nombre: "Ki de Demonio" });
   if(p.kiPurgatorio >= 5) lista.push({ tipo: "purgatory", valor: p.kiPurgatorio, nombre: "Ki del Purgatorio" });
   if(hasVoid) lista.push({ tipo: "void", valor: p.kiVacio.carga, nombre: "Ki de Vacío" });

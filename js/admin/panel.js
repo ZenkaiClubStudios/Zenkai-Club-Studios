@@ -259,6 +259,8 @@
       '<div class="rejilla-campos stats-form">' + STAT_NAMES.map((n, i) => campo(n, entrada("stats." + i, 'maxlength="5" inputmode="numeric" data-stat'))).join("") + "</div>" +
       "<h4>Ki</h4>" +
       '<div class="rejilla-campos">' + medida("Ki Dimensional %", "kiDimensional", 0, 100) + medida("Ki de Demonio %", "kiDemonio", 0, 100) + medida("Ki del Purgatorio %", "kiPurgatorio", 0, 100) + "</div>" +
+      energia("Poder Dorado", "poderDorado", medida("Poder Dorado %", "poderDorado.porcentaje", 0, 100) +
+        '<p class="suave ancho">Al encenderlo, el personaje tiene al menos ' + DORADO_KI_MINIMO + "% de Ki Dimensional (si ya tiene más, se queda con el suyo). El Ki de Vacío lo devora.</p>") +
       energia("Magia", "magia", medida("Control %", "magia.control", 0, 100) + opciones("Tipo", "magia.tipo", [["constante", "Constante"], ["destructiva", "Destructiva"]])) +
       energia("Ki de Vacío", "kiVacio", medida("Carga %", "kiVacio.carga", 0, 100) + medida("Nivel de destrucción", "kiVacio.nivelDestruccion", 1, 10)) +
       energia("Ki Puro", "kiPuro",

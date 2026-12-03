@@ -1,7 +1,7 @@
 // Lectura y escritura de los archivos de datos, y conversión entre el formulario y el archivo.
 // Nunca se ejecuta lo que viene de GitHub: solo se interpreta como JSON.
 const Datos = (function(){
-  const BLOQUES = ["magia", "kiVacio", "kiPuro", "kiEspiritual"];
+  const BLOQUES = ["magia", "poderDorado", "kiVacio", "kiPuro", "kiEspiritual"];
   const ENERGIAS = ["kiDimensional", "kiDemonio", "kiPurgatorio"];
   const copia = x => JSON.parse(JSON.stringify(x));
 

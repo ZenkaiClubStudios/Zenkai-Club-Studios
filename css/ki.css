@@ -80,3 +80,11 @@
 .ki-threat-box{ text-align:center; padding:16px; font:700 15px var(--titulo); border:2px solid currentColor; background:rgba(0,0,0,.4); }
 .ki-threat-stable{ color:#66ff99; } .ki-threat-moderate{ color:#ffcc44; } .ki-threat-dangerous{ color:#ff4444; } .ki-threat-critical{ color:#ff0080; }
 @media (max-width:720px){ .ki-comparison-chart{ grid-template-columns:1fr; } }
+
+/* Poder Dorado */
+.gold-display{ --acento:#ffd76a; --borde:rgba(255,190,40,.65); --tinte:rgba(190,130,0,.32); }
+.gold-ki-bar{ background:linear-gradient(90deg,#b8860b,#ffd700 60%,#fff3b0); }
+.aviso-dorado{ background:rgba(190,130,0,.2); border-color:rgba(255,200,60,.5); color:#ffe9a8; }
+.aviso s, .ki-bar-label s, .ki-dependency-text s{ color:#8b8fa8; text-decoration-thickness:2px; }
+.ki-boost-dorado{ background:linear-gradient(#ffd54a,#b8860b); }
+.ki-type-dorado{ color:#ffd76a; }

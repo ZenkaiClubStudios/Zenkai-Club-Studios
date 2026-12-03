@@ -4,8 +4,10 @@ function calcularEstado(p){
   const hasSpirit = !!p.kiEspiritual.active;
   const hasPure = !!p.kiPuro.active;
   const hasVoid = !!p.kiVacio.active;
+  const hasGold = doradoActivo(p);
   return {
-    hasSpirit, hasPure, hasVoid,
+    hasSpirit, hasPure, hasVoid, hasGold,
+    goldPct: hasGold ? p.poderDorado.porcentaje : 0,
     pureBoost: hasPure && !hasVoid && !hasSpirit ? calculatePureKiBoost(p.kiPuro) : 0,
     kiBoost: hasVoid ? 0 : calculateKiBoost(p.kiDimensional, p.magia),
     demonBoost: hasVoid ? 0 : calculateDemonBoost(p.kiDemonio),
@@ -25,9 +27,10 @@ function valorFinal(p, e, nombre, v){
     return x;
   }
   let x = v;
-  // El orden importa: Magia → Dimensional → Demonio → Purgatorio → Puro
+  // El orden importa: Magia → Dimensional → Dorado → Demonio → Purgatorio → Puro
   if(p.magia.active && nombre !== "Inteligencia") x = applyMagicBoost(x, nombre, p.magia);
   if(e.kiBoost > 0 && nombre !== "Inteligencia") x = applyKiBoost(x, e.kiBoost, nombre);
+  if(e.goldPct > 0) x = applyGoldBoost(x, e.goldPct, nombre);
   if(e.hasDemonBoost) x = applyDemonBoost(x, e.demonBoost, nombre);
   if(e.hasPurgBoost) x = applyPurgatoryBoost(x, e.purgBoost, nombre);
   if(e.pureBoost > 0) x = applyPureKiBoost(x, e.pureBoost, nombre, p.kiPuro);
@@ -69,7 +72,7 @@ function calcularFicha(p){
   if(p.stats.some(s => s[1] === "??")) promedio = "??";
   else if(e.hasSpirit && p.kiEspiritual.tipo === "entidad") promedio = calculateEntityAverage(p.stats, p.kiEspiritual);
   else if(desconocidos) promedio = "??";
-  else promedio = calculateWeightedAverage(p, p.stats, e.kiBoost, e.demonBoost, e.purgBoost, e.voidBoost, e.hasVoid, e.pureBoost);
+  else promedio = calculateWeightedAverage(p, p.stats, e.kiBoost, e.demonBoost, e.purgBoost, e.voidBoost, e.hasVoid, e.pureBoost, e.goldPct);
 
   const rango = desconocidos ? { letter: "?", desc: "Nivel Desconocido", cls: "F" } : getRank(promedio);
   return { e, filas, promedio, rango, desconocidos, intBase, intFinal };

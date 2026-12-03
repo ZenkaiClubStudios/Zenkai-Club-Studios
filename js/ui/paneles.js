@@ -24,7 +24,7 @@ function htmlStats(f){
 
 function textoKiDimensional(p, e){
   if(e.hasVoid) return "Ki Dimensional: " + p.kiDimensional + "% [DEVORADO]";
-  let t = "Ki Dimensional: " + p.kiDimensional + "%";
+  let t = (e.hasGold ? NOMBRE_DORADO : "Ki Dimensional") + ": " + p.kiDimensional + "%";
   if(p.magia.active) t += " (Uso Magia: -" + Math.round(calculateMagicKiUsage(p.magia.control, p.magia.tipo)) + "%)";
   return t;
 }
@@ -113,6 +113,20 @@ function panelPurgatorio(p, f){
     barraPct("purgatory-ki-bar", p.kiPurgatorio, fondo) +
     "<p>" + getPurgatoryDesc(p.kiPurgatorio) + "</p>" +
     (e.hasVoid ? '<div class="aviso aviso-vacio">⚫ El Ki de Vacío está consumiendo tu esencia del Purgatorio. Tu poder intenta resistir pero es absorbido constantemente.</div>' : ""));
+}
+
+function panelDorado(p, f){
+  if(!p.poderDorado.active) return "";
+  const devorado = f.e.hasVoid, pct = p.poderDorado.porcentaje;
+  return panel("ki-panel gold-display" + (devorado ? " devoured" : ""),
+    "<h3>👑 Poder Dorado (金, Kin)" + (devorado ? " [DEVORADO]" : "") + "</h3>" +
+    '<div class="dato">Porcentaje: ' + pct + "%</div>" +
+    '<div class="dato fuerte">Rango: ' + getGoldRank(pct).level + "</div>" +
+    barraPct("gold-ki-bar", pct) +
+    "<p>" + getGoldDesc(pct) + "</p>" +
+    (devorado
+      ? '<div class="aviso aviso-vacio">⚫ El Ki de Vacío devora tu Poder Dorado: no te otorga nada.</div>'
+      : '<div class="aviso aviso-dorado"><strong>✨ Ki convertido en oro</strong>Tu <s>Ki Dimensional</s> ahora es Poder Dorado: te asegura al menos ' + DORADO_KI_MINIMO + "% y conserva todas sus mejoras.</div>"));
 }
 
 // El panel del vacío se crea una sola vez (tiene sliders) y luego solo se actualiza

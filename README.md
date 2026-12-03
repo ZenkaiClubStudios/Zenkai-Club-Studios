@@ -58,6 +58,23 @@ Haz `git pull` antes de tocar nada y **no reemplaces el sitio con un zip viejo**
 | `js/alien.js`, `js/ambiente.js` | Letras alienígenas, lluvia de símbolos y transiciones |
 | `css/` | Estilos separados por zona |
 
+## Poder Dorado
+
+Se enciende desde el panel y tiene su propio porcentaje (al 50 % sube la mitad).
+
+| Estadística | Sube al 100 % |
+|---|---|
+| Fuerza | 35.3 % |
+| Velocidad | 36.2 % |
+| Stamina | 40.2 % |
+| Potencial | 25 % |
+| Durabilidad | 20 % |
+| Precisión e Inteligencia | no cambian |
+
+- Asegura al menos 7 % de Ki Dimensional (si el personaje tiene más, se queda con el suyo). En la ficha, «Ki Dimensional» sale tachado.
+- El Ki de Vacío lo devora.
+- Los porcentajes, rangos y descripciones se cambian en `js/motor/energias/dorado.js`; el 7 %, en `js/registro.js` (`DORADO_KI_MINIMO`).
+
 ## Consola del inicio
 
 Escribe `ayuda` para ver las órdenes. También puedes escribir el nombre de un personaje para abrir su ficha.

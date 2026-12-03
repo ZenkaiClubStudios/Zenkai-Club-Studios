@@ -27,7 +27,7 @@ function vistaFicha(app, id){
       '<section class="panel rank-description" data-s="descripcion"></section>' +
       '<div data-s="almas"></div>' +
       '<div class="rejilla-ki"><div data-s="vacio">' + panelVacio(p) + "</div>" +
-        '<div data-s="cognitivo"></div><div data-s="demonio"></div><div data-s="purgatorio"></div>' +
+        '<div data-s="cognitivo"></div><div data-s="dorado"></div><div data-s="demonio"></div><div data-s="purgatorio"></div>' +
         '<div data-s="magia"></div><div data-s="espiritual"></div><div data-s="puro"></div></div>' +
       '<section class="panel ki-comparison-chart" data-s="comparativa"></section>' +
       '<div class="enlaces" data-s="enlaces"></div>' +
@@ -45,12 +45,13 @@ function vistaFicha(app, id){
     poner("promedio", String(f.promedio));
     s("rango").className = "rank-card-top rank-" + f.rango.cls;
     poner("rango", '<div class="rank-letter">' + f.rango.letter + '</div><div class="rank-sub">' + f.rango.desc + "</div>");
-    s("kiDim").className = "ki-display" + (e.hasVoid ? " devoured" : p.kiDimensional >= 5 ? " active" : "");
+    s("kiDim").className = "ki-display" + (e.hasVoid ? " devoured" : e.hasGold ? " dorado" : p.kiDimensional >= 5 ? " active" : "");
     poner("kiDim", textoKiDimensional(p, e));
     poner("stats", htmlStats(f));
     poner("descripcion", htmlDescripcionRango(f));
     poner("almas", panelAlmas(p, f));
     poner("cognitivo", panelCognitivo(p, f));
+    poner("dorado", panelDorado(p, f));
     poner("demonio", panelDemonio(p, f));
     poner("purgatorio", panelPurgatorio(p, f));
     poner("magia", panelMagia(p, f));

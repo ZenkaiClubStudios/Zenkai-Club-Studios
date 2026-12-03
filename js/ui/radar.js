@@ -40,6 +40,6 @@ function dibujarRadar(lienzo, pie, etiquetas, series, ocultas){
     '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico de estadísticas"><defs>' + defs + "</defs>" + cuerpo + "</svg>";
   pie.innerHTML =
     '<div class="r-leyenda">' + series.map(s =>
-      '<button type="button" data-serie="' + s.label + '" aria-pressed="' + !ocultas.has(s.label) + '"><i style="background:' + s.color + '"></i>' + s.label + "</button>").join("") + "</div>" +
+      '<button type="button" data-serie="' + s.label + '" aria-pressed="' + !ocultas.has(s.label) + '"><i style="background:' + s.color + '"></i>' + (s.tachado ? "<s>" + s.tachado + "</s> " : "") + s.label + "</button>").join("") + "</div>" +
     '<div class="r-lectura" aria-live="polite">Toca o pasa el cursor por un punto para ver su valor</div>';
 }

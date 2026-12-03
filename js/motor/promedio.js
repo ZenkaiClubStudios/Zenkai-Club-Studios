@@ -1,6 +1,6 @@
 // Promedio ponderado (p = personaje)
 
-function calculateWeightedAverage(p, stats, kiBoost, demonBoost, purgBoost, voidBoost, hasVoid, pureBoost){
+function calculateWeightedAverage(p, stats, kiBoost, demonBoost, purgBoost, voidBoost, hasVoid, pureBoost, goldPct){
   const weights = {
     "Fuerza": 1.35,
     "Velocidad": 1.2,
@@ -27,6 +27,10 @@ function calculateWeightedAverage(p, stats, kiBoost, demonBoost, purgBoost, void
 
       if(kiBoost > 0 && name !== "Inteligencia"){
         value = applyKiBoost(value, kiBoost, name);
+      }
+
+      if(goldPct > 0){
+        value = applyGoldBoost(value, goldPct, name);
       }
 
       if(demonBoost > 0){

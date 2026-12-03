@@ -1,0 +1,65 @@
+/* Base: tipografías, colores, fondo y cabecera */
+@font-face{ font-family:"Orbitron"; font-weight:500; font-display:swap; src:url(../assets/fuentes/orbitron-latin-500-normal.woff2) format("woff2"); }
+@font-face{ font-family:"Orbitron"; font-weight:700; font-display:swap; src:url(../assets/fuentes/orbitron-latin-700-normal.woff2) format("woff2"); }
+@font-face{ font-family:"Orbitron"; font-weight:900; font-display:swap; src:url(../assets/fuentes/orbitron-latin-900-normal.woff2) format("woff2"); }
+@font-face{ font-family:"Rajdhani"; font-weight:500; font-display:swap; src:url(../assets/fuentes/rajdhani-latin-500-normal.woff2) format("woff2"); }
+@font-face{ font-family:"Rajdhani"; font-weight:600; font-display:swap; src:url(../assets/fuentes/rajdhani-latin-600-normal.woff2) format("woff2"); }
+@font-face{ font-family:"Rajdhani"; font-weight:700; font-display:swap; src:url(../assets/fuentes/rajdhani-latin-700-normal.woff2) format("woff2"); }
+
+:root{
+  --fondo:#07060f; --panel:#0f0d1f; --panel-2:#16132b; --linea:#2a2650;
+  --cian:#00f0ff; --magenta:#ff2bd6; --amarillo:#fcee0a;
+  --texto:#e6e9ff; --suave:#9aa3cf;
+  --titulo:"Orbitron", sans-serif; --cuerpo:"Rajdhani", system-ui, sans-serif;
+  --corte:14px;
+}
+*{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html{ background:var(--fondo); }
+body{ margin:0; min-height:100vh; color:var(--texto); font:500 17px/1.5 var(--cuerpo); overflow-x:hidden; }
+h1,h2,h3{ font-family:var(--titulo); line-height:1.25; margin:0; }
+a{ color:var(--cian); }
+:focus-visible{ outline:2px solid var(--amarillo); outline-offset:2px; }
+
+/* Fondo fijo: se dibuja una sola vez, sin animaciones ni desenfoques */
+body::before{ content:""; position:fixed; inset:0; z-index:-2;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(255,43,214,.20), transparent 55%),
+    radial-gradient(ellipse at 90% 25%, rgba(0,240,255,.13), transparent 50%),
+    var(--fondo); }
+body::after{ content:""; position:fixed; left:-50%; right:-50%; bottom:0; height:45vh; z-index:-1; opacity:.35;
+  background-image:linear-gradient(var(--magenta) 1px, transparent 1px), linear-gradient(90deg, var(--magenta) 1px, transparent 1px);
+  background-size:56px 40px; transform-origin:bottom; transform:perspective(320px) rotateX(55deg);
+  -webkit-mask-image:linear-gradient(transparent, #000 75%); mask-image:linear-gradient(transparent, #000 75%); }
+
+.cabecera{ position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:10px max(16px, calc((100vw - 1180px)/2)); background:rgba(7,6,15,.96); border-bottom:1px solid var(--linea); }
+.cabecera::after{ content:""; position:absolute; left:0; bottom:-1px; width:100%; height:1px; background:linear-gradient(90deg, var(--magenta), var(--cian), transparent 70%); }
+.marca{ font:900 16px var(--titulo); color:var(--amarillo); text-decoration:none; letter-spacing:2px; }
+.marca span{ color:var(--texto); font-weight:500; }
+.menu{ display:flex; gap:4px; margin-left:auto; }
+.menu a{ font:700 11px var(--titulo); letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; color:var(--suave); padding:9px 12px; border-bottom:2px solid transparent; }
+.menu a:hover{ color:var(--texto); }
+.menu a[data-activo]{ color:var(--cian); border-color:var(--cian); }
+
+.btn{ display:inline-block; font:700 11px var(--titulo); letter-spacing:1px; text-transform:uppercase; text-decoration:none; cursor:pointer;
+  color:var(--cian); background:var(--panel-2); border:0; padding:10px 14px;
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
+.btn:hover{ background:var(--cian); color:var(--fondo); }
+.btn-fx{ color:var(--suave); }
+
+main{ width:min(1180px, 100% - 32px); margin:0 auto; padding:24px 0 80px; }
+
+.panel{ position:relative; background:var(--panel); border:1px solid var(--linea); padding:18px;
+  clip-path:polygon(var(--corte) 0,100% 0,100% calc(100% - var(--corte)),calc(100% - var(--corte)) 100%,0 100%,0 var(--corte)); }
+.panel::before{ content:""; position:absolute; top:0; right:0; width:46px; height:3px; background:var(--acento, var(--cian)); }
+.panel h3{ font-size:13px; letter-spacing:1.5px; text-transform:uppercase; color:var(--acento, var(--cian)); margin-bottom:12px; }
+.panel p{ margin:8px 0 0; }
+.vacio{ text-align:center; color:var(--suave); padding:36px 18px; }
+
+@media (max-width:640px){
+  .marca span{ display:none; }
+  .cabecera{ gap:8px; }
+  .menu{ order:5; width:100%; margin-left:0; justify-content:space-between; }
+  .btn-fx{ margin-left:auto; }
+}

@@ -1,0 +1,11 @@
+/* Pantalla de carga */
+html.cargando, html.cargando body{ overflow:hidden; }
+#carga{ position:fixed; inset:0; z-index:100; background:#100302; cursor:pointer; clip-path:inset(0); transition:clip-path .42s ease-in, opacity .42s ease-in .08s; }
+#carga canvas{ display:block; width:100%; height:100%; }
+#carga::after{ content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.75)),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
+#carga button{ position:absolute; z-index:1; right:20px; bottom:22px; font:700 13px var(--cuerpo); letter-spacing:2px; text-transform:uppercase; color:var(--texto); background:rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.25); padding:6px 14px; cursor:pointer; }
+#carga.saliendo{ clip-path:inset(49.6% 0); opacity:0; pointer-events:none; }
+@media (max-width:640px){ #carga button{ right:50%; translate:50% 0; bottom:20px; } }

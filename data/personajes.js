@@ -40,6 +40,6 @@ cargarPersonajes([
 {"creador":"Tomaz","id":"tomaz","name":"Tomaz","stats":[74,60,90,75,60,90,40]},
 {"creador":"Nexux","id":"nexux","name":"Nexux","stats":[70,65,85,74,70,83,40]},
 {"creador":"Nexux","id":"shin","name":"Shin","stats":[96,84,96,80,83,90,40]},
-{"creador":"Nexux","id":"loki-original","name":"Loki - Original","stats":[95,94,84,46,90,90,43],"kiPurgatorio":98},
+{"creador":"Nexux","id":"loki-original","name":"Loki - Original","stats":[97,98,87,43,90,90,43],"kiPurgatorio":98},
 {"creador":"Otros","id":"tai-long","name":"Tai Long","stats":[58,59,65,70,63,64,43],"kiVacio":{"active":true,"carga":80,"nivelDestruccion":7},"magia":{"active":false,"control":70,"tipo":"constante"}}
 ]);

@@ -42,5 +42,6 @@ cargarPersonajes([
 {"creador":"Nexux","id":"shin","name":"Shin","stats":[96,84,96,80,83,90,40]},
 {"creador":"Nexux","id":"loki-original","name":"Loki - Original","stats":[97,98,87,43,90,90,43],"kiPurgatorio":98},
 {"creador":"Nexux","id":"gogito-la-fusion-perfecta-de-dos-seres-perfectos","name":"Gogito - La Fusion Perfecta de Dos Seres Perfectos","stats":[168,134,154,130,110,132,40]},
+{"creador":"Nexux","id":"derek","name":"Derek - Aprendiz de Heroe","stats":[86,85,78,52,89,80,40]},
 {"creador":"Otros","id":"tai-long","name":"Tai Long","stats":[58,59,65,70,63,64,43],"kiVacio":{"active":true,"carga":80,"nivelDestruccion":7},"magia":{"active":false,"control":70,"tipo":"constante"}}
 ]);

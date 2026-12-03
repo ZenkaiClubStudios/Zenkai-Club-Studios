@@ -33,6 +33,6 @@ cargarPersonajes([
 {"creador":"Bauti","id":"bauti","name":"Bauti","stats":[71,73,74,76,68,75,32],"kiDimensional":2,"magia":{"active":false,"control":83,"tipo":"constante"},"kiPuro":{"active":true,"tipo":"normal","rango":"angel","pureza":82,"corrupcion":25}},
 {"creador":"Bauti","id":"rock","name":"Rock","stats":[64,55,63,55,67,74,32],"kiDimensional":2,"magia":{"active":false,"control":83,"tipo":"constante"},"kiPuro":{"active":true,"tipo":"normal","rango":"angel","pureza":64,"corrupcion":25}},
 {"creador":"Roku","id":"roku","name":"Roku","stats":[76,67,87,76,64,88,43]},
-{"creador":"Marcos","id":"alastor-el-rey-del-infierno","name":"Buter  - El Guardian","stats":[83,86,79,50,103,96,37],"kiPurgatorio":78},
+{"creador":"Marcos","id":"alastor-el-rey-del-infierno","name":"Alastor - El Rey del Infierno","stats":[173,164,221,201,103,198,37],"kiDimensional":5,"kiDemonio":98},
 {"creador":"Otros","id":"tai-long","name":"Tai Long","stats":[58,59,65,70,63,64,43],"kiVacio":{"active":true,"carga":80,"nivelDestruccion":7},"magia":{"active":false,"control":70,"tipo":"constante"}}
 ]);

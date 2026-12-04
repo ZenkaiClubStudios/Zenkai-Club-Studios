@@ -58,5 +58,6 @@ cargarPersonajes([
 {"creador":"Tails","id":"vegito-la-fusion-perfecta","name":"Vegito - \"La Fusion Perfecta\"","stats":[114,110,120,112,118,110,44]},
 {"creador":"Goku Black","id":"vulcan-el-veterano-de-guerra","name":"Goku Black - \"El guerrero perfecto\"","stats":[92,93,94,85,74,68,50]},
 {"creador":"Rash","id":"rash-peleo-por-la-tierra","name":"Rash - Peleo por la Tierra","stats":[76,72,77,78,63,60,42]},
+{"creador":"Drake","id":"drake-guerrero-de-la-tierra","name":"Drake - Guerrero de la tierra","stats":[75,74,74,78,70,62,44]},
 {"creador":"Otros","id":"tai-long","name":"Tai Long","stats":[58,59,65,70,63,64,43],"kiVacio":{"active":true,"carga":80,"nivelDestruccion":7},"magia":{"active":false,"control":70,"tipo":"constante"}}
 ]);

@@ -46,5 +46,6 @@ cargarPersonajes([
 {"creador":"Mate","id":"mate","name":"Mate - Viajero de Dimensiones","stats":[83,84,75,56,80,92,40]},
 {"creador":"Mate","id":"aiser-alien-conquistador","name":"Aiser - Alien conquistador","stats":[92,94,80,68,93,95,40]},
 {"creador":"Mate","id":"el-guerrero-dorado","name":"El Guerrero Dorado","stats":[87,80,110,78,80,97,40],"poderDorado":{"active":true,"porcentaje":76}},
+{"creador":"jgag","id":"sdemon","name":"Sdemon","stats":[98,90,110,80,99,102,40],"kiDimensional":3},
 {"creador":"Otros","id":"tai-long","name":"Tai Long","stats":[58,59,65,70,63,64,43],"kiVacio":{"active":true,"carga":80,"nivelDestruccion":7},"magia":{"active":false,"control":70,"tipo":"constante"}}
 ]);

@@ -3,6 +3,12 @@ const Consola = { lineas: [], pendientes: [], arrancada: false, historial: [] };
 
 const sinTildes = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 
+// Comandos secretos: no salen en "ayuda". Hay que escribir la frase completa (con o sin tildes y signos).
+const SECRETOS = {
+  "quien es la presentadora": opciones => Presentadora.iniciar(opciones)
+};
+const fraseLimpia = t => sinTildes(t).replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+
 // Todos los personajes ya calculados (el ranking usa solo los que tienen promedio numérico)
 function expedientes(){
   return PERSONAJES.map(r => { const p = crearPersonaje(r.creador, r.datos); return { p, f: calcularFicha(p) }; });
@@ -177,10 +183,28 @@ function vistaInicio(app){
 
   function fallo(texto){ escribir("! " + texto, "error"); Sonido.tocar("error"); }
 
+  // Al volver de un secreto, la consola queda como antes de preguntar
+  function secreto(frase, t){
+    const antes = Consola.lineas.concat(Consola.pendientes);
+    escribir("zk@mando:~$ " + esc(t), "orden");
+    SECRETOS[frase]({
+      decir: escribir,
+      alVolver(){
+        clearTimeout(relojLinea); escribiendo = false;
+        Consola.pendientes.length = 0;
+        Consola.lineas.splice(0, Consola.lineas.length, ...antes);
+        salida.textContent = ""; antes.forEach(pintar);
+        lecturas();
+      }
+    });
+  }
+
   function ejecutar(texto){
     const t = texto.trim();
     if(!t) return;
     Consola.historial.push(t);
+    const frase = fraseLimpia(t);
+    if(Object.prototype.hasOwnProperty.call(SECRETOS, frase)) return secreto(frase, t);
     escribir("zk@mando:~$ " + esc(t), "orden");
     const [primera, ...resto] = t.split(/\s+/);
     const clave = sinTildes(primera).replace(/^\//, "");
@@ -222,6 +246,7 @@ function vistaInicio(app){
   limpiezas.push(() => window.removeEventListener("keydown", teclado));
 
   // ---------- Monitores ----------
+  const enEscena = () => document.documentElement.classList.contains("zk-secreto");
   const cuerpo = $(".vivo-cuerpo");
   let indice = Math.floor(Math.random() * todos.length);
   function expedienteVivo(){
@@ -235,7 +260,7 @@ function vistaInicio(app){
     Alien.traducir(cuerpo.querySelector("strong"), 700);
   }
   expedienteVivo();
-  const relojVivo = setInterval(() => { if(!document.hidden && !Alien.quieto() && !cuerpo.matches(":hover, :focus-within")) expedienteVivo(); }, 4800);
+  const relojVivo = setInterval(() => { if(!document.hidden && !enEscena() && !Alien.quieto() && !cuerpo.matches(":hover, :focus-within")) expedienteVivo(); }, 4800);
   limpiezas.push(() => clearInterval(relojVivo));
 
   const hora = $("#hora"), senal = $("#senal"), hexa = $(".hexa");
@@ -251,8 +276,8 @@ function vistaInicio(app){
     hexa.textContent = filasHexa.join("\n");
   }
   lecturas(); for(let i = 0; i < 4; i++) volcado();
-  const relojHora = setInterval(() => { if(!document.hidden) lecturas(); }, 1000);
-  const relojHexa = setInterval(() => { if(!document.hidden && !Alien.quieto()) volcado(); }, 700);
+  const relojHora = setInterval(() => { if(!document.hidden && !enEscena()) lecturas(); }, 1000);
+  const relojHexa = setInterval(() => { if(!document.hidden && !enEscena() && !Alien.quieto()) volcado(); }, 700);
   limpiezas.push(() => { clearInterval(relojHora); clearInterval(relojHexa); });
 
   const onda = $(".onda"), pincel = onda.getContext("2d");

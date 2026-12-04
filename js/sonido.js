@@ -3,6 +3,7 @@
 const Sonido = (function(){
   let ctx = null, salida = null, efectos = null, zumbido = null, relojChirrido = null;
   let activo = true;
+  let retenido = false;   // una escena especial calla la página sin cambiar la preferencia
   try { activo = localStorage.getItem("zenkai-sonido") !== "off"; } catch(e){}
 
   // ---------- Fábrica de efectos (sirve también para un contexto sin altavoces) ----------
@@ -102,13 +103,13 @@ const Sonido = (function(){
   }
 
   function desbloquear(){
-    if(!activo || !preparar()) return;
+    if(!activo || retenido || !preparar()) return;
     if(ctx.state === "suspended" && !document.hidden) ctx.resume().catch(() => {});
     ambiente();
   }
 
   function tocar(nombre, extra){
-    if(!activo || !ctx || ctx.state !== "running" && ctx.state !== "suspended") return;
+    if(!activo || retenido || !ctx || ctx.state !== "running" && ctx.state !== "suspended") return;
     if(document.hidden || !efectos[nombre]) return;
     efectos[nombre](ctx.currentTime + .005, extra);
   }
@@ -144,12 +145,19 @@ const Sonido = (function(){
     else { callar(); if(ctx) ctx.suspend().catch(() => {}); }
   }
 
+  function pausar(valor){
+    retenido = !!valor;
+    if(!ctx) return;
+    if(retenido) ctx.suspend().catch(() => {});
+    else if(activo && !document.hidden){ ctx.resume().catch(() => {}); ambiente(); }
+  }
+
   document.addEventListener("visibilitychange", () => {
-    if(!ctx || !activo) return;
+    if(!ctx || !activo || retenido) return;
     (document.hidden ? ctx.suspend() : ctx.resume()).catch(() => {});
   });
   // Primer gesto del usuario en cualquier parte
   ["pointerdown", "keydown"].forEach(n => document.addEventListener(n, desbloquear, { capture: true }));
 
-  return { activo: () => activo, poner, desbloquear, tocar, fabricar, estado: () => ctx ? ctx.state : "sin-crear" };
+  return { activo: () => activo, poner, pausar, desbloquear, tocar, fabricar, estado: () => ctx ? ctx.state : "sin-crear" };
 })();

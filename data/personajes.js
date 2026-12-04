@@ -10,6 +10,7 @@ cargarPersonajes([
 {"creador":"Kate","id":"pandora","name":"Pandora","stats":[74,82,91,78,51,92,36],"kiDimensional":2,"kiDemonio":10,"magia":{"active":false,"control":73,"tipo":"constante"}},
 {"creador":"Kate","id":"shu-la-ultima-angel","name":"Shu - La Ultima Angel","stats":[103,87,78,76,85,102,40],"kiDimensional":7,"magia":{"active":false,"control":73,"tipo":"constante"},"kiPuro":{"active":true,"tipo":"maligno","rango":"arcangel","pureza":0,"corrupcion":97}},
 {"creador":"Kate","id":"yummi-la-princesa-del-infierno","name":"Yummi - La Princesa del Infierno","stats":[158,145,201,180,94,174,39],"kiDimensional":4,"kiDemonio":96,"magia":{"active":false,"control":73,"tipo":"constante"}},
+{"creador":"Kate","id":"papyrus-guardiana-real-de-su-hogar","name":"Papyrus - Guardiana Real de su Hogar","stats":[43,42,28,36,95,26,48],"kiDimensional":6,"magia":{"active":true,"control":96,"tipo":"constante"}},
 {"creador":"Sam","id":"aether","name":"Aether","stats":[67,74,67,77,71,64,56],"kiDimensional":21},
 {"creador":"Sam","id":"fritz","name":"Fritz","stats":[67,71,82,46,57,67,59],"kiDimensional":2,"kiPurgatorio":83},
 {"creador":"Sam","id":"sam-helena","name":"Sam - Helena","stats":[57,67,60,43,64,77,45],"kiDimensional":3},

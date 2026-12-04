@@ -55,5 +55,6 @@ cargarPersonajes([
 {"creador":"Noobie","id":"noobie-001-ultimo-superviviente","name":"Noobie - 001 Ultimo Superviviente","stats":[57,72,78,88,86,92,40]},
 {"creador":"Noobie","id":"noobie-participante-de-la-presentadora","name":"Noobie - Participante de la Presentadora","stats":[75,68,90,75,90,88,43]},
 {"creador":"Sombrius","id":"sans-fue-el-guardian-de-su-hogar","name":"Sans - Fue el Guardian de su Hogar","stats":[38,52,12,31,110,10,51],"kiDimensional":7,"magia":{"active":true,"control":98,"tipo":"constante"}},
+{"creador":"Tails","id":"vegito-la-fusion-perfecta","name":"Vegito - \"La Fusion Perfecta\"","stats":[114,110,120,112,118,110,44]},
 {"creador":"Otros","id":"tai-long","name":"Tai Long","stats":[58,59,65,70,63,64,43],"kiVacio":{"active":true,"carga":80,"nivelDestruccion":7},"magia":{"active":false,"control":70,"tipo":"constante"}}
 ]);

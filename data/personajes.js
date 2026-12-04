@@ -56,6 +56,6 @@ cargarPersonajes([
 {"creador":"Noobie","id":"noobie-participante-de-la-presentadora","name":"Noobie - Participante de la Presentadora","stats":[75,68,90,75,90,88,43]},
 {"creador":"Sombrius","id":"sans-fue-el-guardian-de-su-hogar","name":"Sans - Fue el Guardian de su Hogar","stats":[38,52,12,31,110,10,51],"kiDimensional":7,"magia":{"active":true,"control":98,"tipo":"constante"}},
 {"creador":"Tails","id":"vegito-la-fusion-perfecta","name":"Vegito - \"La Fusion Perfecta\"","stats":[114,110,120,112,118,110,44]},
-{"creador":"MasterToxic","id":"vulcan-el-veterano-de-guerra","name":"Vulcan - El veterano de guerra","stats":[72,75,92,43,92,76,51],"kiPurgatorio":83},
+{"creador":"Goku Black","id":"vulcan-el-veterano-de-guerra","name":"Goku Black - \"El guerrero perfecto\"","stats":[92,93,94,85,74,68,50]},
 {"creador":"Otros","id":"tai-long","name":"Tai Long","stats":[58,59,65,70,63,64,43],"kiVacio":{"active":true,"carga":80,"nivelDestruccion":7},"magia":{"active":false,"control":70,"tipo":"constante"}}
 ]);

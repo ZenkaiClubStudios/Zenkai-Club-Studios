@@ -34,7 +34,7 @@ cargarPersonajes([
 {"creador":"Bauti","id":"bauti","name":"Bauti","stats":[71,73,74,76,68,75,32],"kiDimensional":2,"magia":{"active":false,"control":83,"tipo":"constante"},"kiPuro":{"active":true,"tipo":"normal","rango":"angel","pureza":82,"corrupcion":25}},
 {"creador":"Bauti","id":"rock","name":"Rock","stats":[64,55,63,55,67,74,32],"kiDimensional":2,"magia":{"active":false,"control":83,"tipo":"constante"},"kiPuro":{"active":true,"tipo":"normal","rango":"angel","pureza":64,"corrupcion":25}},
 {"creador":"Roku","id":"roku","name":"Roku","stats":[76,67,87,76,64,88,43]},
-{"creador":"Marcos","id":"alastor-el-rey-del-infierno","name":"Alastor - El Rey del Infierno","stats":[173,164,221,201,103,198,37],"kiDimensional":7,"kiDemonio":97},
+{"creador":"Marcos","id":"alastor-el-rey-del-infierno","name":"Alastor - El Rey del Infierno","stats":[197,199,221,201,103,198,37],"kiDimensional":7,"kiDemonio":97},
 {"creador":"Marcos","id":"markos-protector-de-la-ruina","name":"Markos - Protector de la Ruina","stats":[34,23,22,19,74,25,46],"kiDimensional":14,"magia":{"active":true,"control":92,"tipo":"constante"}},
 {"creador":"Marcos","id":"buter-guardian-de-lu","name":"Buter - Guardian de lu","stats":[89,87,79,37,97,86,40],"kiPurgatorio":76},
 {"creador":"Max","id":"max","name":"Max","stats":[74,68,80,76,65,80,43]},

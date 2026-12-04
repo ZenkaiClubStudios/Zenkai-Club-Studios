@@ -46,7 +46,7 @@ cargarPersonajes([
 {"creador":"Mate","id":"mate","name":"Mate - Viajero de Dimensiones","stats":[83,84,75,56,80,92,40]},
 {"creador":"Mate","id":"aiser-alien-conquistador","name":"Aiser - Alien conquistador","stats":[92,94,80,68,93,95,40]},
 {"creador":"Mate","id":"el-guerrero-dorado","name":"El Guerrero Dorado","stats":[87,80,110,78,80,97,40],"poderDorado":{"active":true,"porcentaje":76}},
-{"creador":"jgag","id":"sdemon","name":"Sdemon","stats":[136,110,110,80,100,120,40],"kiDimensional":3},
+{"creador":"jgag","id":"sdemon","name":"Sdemon - Futuro Guardian del Tiempo","stats":[136,122,110,104,100,120,40],"kiDimensional":5},
 {"creador":"jgag","id":"daop-ciervo-de-astarot","name":"Daop - Ciervo de Astarot","stats":[132,120,110,101,150,140,40],"kiDimensional":3},
 {"creador":"jgag","id":"natsu-futuro-guardian-del-tiempo","name":"Natsu - Futuro Guardian del Tiempo","stats":[134,120,115,104,132,119,40],"kiDimensional":5},
 {"creador":"Otros","id":"tai-long","name":"Tai Long","stats":[58,59,65,70,63,64,43],"kiVacio":{"active":true,"carga":80,"nivelDestruccion":7},"magia":{"active":false,"control":70,"tipo":"constante"}}

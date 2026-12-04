@@ -5,8 +5,10 @@ const sinTildes = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowe
 
 // Comandos secretos: no salen en "ayuda". Hay que escribir la frase completa (con o sin tildes y signos).
 const SECRETOS = {
-  "quien es la presentadora": opciones => Presentadora.iniciar(opciones)
+  "quien es la presentadora": opciones => Presentadora.iniciar(opciones),
+  "vdlr": opciones => Mansion.iniciar(opciones)
 };
+const secretoEnCurso = () => Presentadora.activa() || Mansion.activa();
 const fraseLimpia = t => sinTildes(t).replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
 
 // Todos los personajes ya calculados (el ranking usa solo los que tienen promedio numérico)
@@ -185,6 +187,7 @@ function vistaInicio(app){
 
   // Al volver de un secreto, la consola queda como antes de preguntar
   function secreto(frase, t){
+    if(secretoEnCurso()) return;
     const antes = Consola.lineas.concat(Consola.pendientes);
     escribir("zk@mando:~$ " + esc(t), "orden");
     SECRETOS[frase]({

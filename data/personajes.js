@@ -49,5 +49,6 @@ cargarPersonajes([
 {"creador":"jgag","id":"sdemon","name":"Sdemon - Futuro Guardian del Mutliverso","stats":[136,122,110,104,100,120,40],"kiDimensional":5},
 {"creador":"jgag","id":"daop-ciervo-de-astarot","name":"Daop - Ciervo de Astarot","stats":[132,120,110,101,150,140,40],"kiDimensional":3},
 {"creador":"jgag","id":"natsu-futuro-guardian-del-tiempo","name":"Natsu - Futuro Guardian del Tiempo","stats":[134,120,115,104,132,119,40],"kiDimensional":5},
+{"creador":"Joaco","id":"joaco-peleador-de-los-juegos-de-la-presentadora","name":"Joaco - Peleador de los Juegos de la Presentadora","stats":[78,70,86,76,62,86,42]},
 {"creador":"Otros","id":"tai-long","name":"Tai Long","stats":[58,59,65,70,63,64,43],"kiVacio":{"active":true,"carga":80,"nivelDestruccion":7},"magia":{"active":false,"control":70,"tipo":"constante"}}
 ]);

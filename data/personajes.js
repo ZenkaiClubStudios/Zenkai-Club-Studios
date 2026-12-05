@@ -50,6 +50,7 @@ cargarPersonajes([
 {"creador":"jgag","id":"sdemon","name":"Sdemon - Futuro Guardian del Mutliverso","stats":[136,122,110,104,100,120,40],"kiDimensional":5},
 {"creador":"jgag","id":"daop-ciervo-de-astarot","name":"Daop - Ciervo de Astarot","stats":[132,120,110,101,150,140,40],"kiDimensional":3},
 {"creador":"jgag","id":"natsu-futuro-guardian-del-tiempo","name":"Natsu - Futuro Guardian del Tiempo","stats":[134,120,115,104,132,119,40],"kiDimensional":5},
+{"creador":"jgag","id":"tinieblas-el-quinto-primordial","name":"Tinieblas - El quinto primordial","stats":[65,72,87,68,70,68,54],"kiDimensional":21},
 {"creador":"Joaco","id":"joaco-peleador-de-los-juegos-de-la-presentadora","name":"Joaco - Peleador de los Juegos de la Presentadora","stats":[78,70,86,76,62,86,42]},
 {"creador":"Joaco","id":"deko-el-peleador","name":"Deko - El peleador","stats":[75,73,86,70,72,85,44]},
 {"creador":"Noobie","id":"noobie-001-ultimo-superviviente","name":"Noobie - 001 Ultimo Superviviente","stats":[57,72,78,88,86,92,40]},

@@ -20,7 +20,7 @@ cargarPersonajes([
 {"creador":"Sam","id":"yurik","name":"Yurik - El demonio de defendio a su pueblo","stats":[76,74,80,46,75,57,41],"kiDimensional":1,"kiPurgatorio":76},
 {"creador":"Eco","id":"andras","name":"Andras - El rey de una Dimension Olvidada","stats":[56,45,56,54,64,65,41],"kiDimensional":8,"magia":{"active":true,"control":64,"tipo":"constante"}},
 {"creador":"Eco","id":"astarot","name":"Astarot - El Devastador de Dimensiones","stats":[67,65,74,56,66,57,47],"kiDimensional":32},
-{"creador":"Eco","id":"eco","name":"Eco","stats":[67,65,74,56,66,57,42],"kiDimensional":4},
+{"creador":"Eco","id":"eco","name":"Eco - El Primer viajero por Dimensiones","stats":[67,65,74,56,66,57,42],"kiDimensional":4},
 {"creador":"Eco","id":"ice-guardian-de-lu","name":"Ice - Guardian de Lu","stats":[87,82,78,43,76,85,32],"kiPurgatorio":76},
 {"creador":"Eco","id":"ryu-hijo-de-astarot","name":"Ryu - Hijo de Astarot","stats":[76,72,79,67,64,78,37],"kiDimensional":8},
 {"creador":"Spreen","id":"dante-el-guardian-del-tiempo","name":"Dante - El Guardian Del Tiempo","stats":[87,91,86,96,75,78,42],"kiDimensional":28},

@@ -12,7 +12,7 @@ cargarPersonajes([
 {"creador":"Kate","id":"yummi-la-princesa-del-infierno","name":"Yummi - La Princesa del Infierno","stats":[158,145,201,180,94,174,39],"kiDimensional":4,"kiDemonio":96,"magia":{"active":false,"control":73,"tipo":"constante"}},
 {"creador":"Kate","id":"papyrus-guardiana-real-de-su-hogar","name":"Papyrus - Guardiana Real de su Hogar","stats":[43,42,28,36,95,26,48],"kiDimensional":6,"magia":{"active":true,"control":96,"tipo":"constante"}},
 {"creador":"Sam","id":"aether","name":"Aether - El Cuarto Primordial","stats":[67,74,67,77,71,64,56],"kiDimensional":21},
-{"creador":"Sam","id":"fritz","name":"Fritz","stats":[67,71,82,46,57,67,59],"kiDimensional":2,"kiPurgatorio":83},
+{"creador":"Sam","id":"fritz","name":"Fritz - El consejero del Purgatorio","stats":[67,71,82,46,57,67,59],"kiDimensional":2,"kiPurgatorio":83},
 {"creador":"Sam","id":"sam-helena","name":"Sam - Helena","stats":[57,67,60,43,64,77,45],"kiDimensional":3},
 {"creador":"Sam","id":"sam-xeno","name":"Sam Xeno","stats":[67,68,71,59,63,53,45],"kiDimensional":4},
 {"creador":"Sam","id":"sam-el-guerrero-maldito","name":"Sam - El Guerrero Maldito","stats":[57,62,65,67,75,57,42],"kiDimensional":2,"kiDemonio":87},

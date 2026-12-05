@@ -1,0 +1,71 @@
+/* Lectura de poder: señal por niveles y efectos mientras suben los números */
+
+.lec-estado{ display:flex; justify-content:center; align-items:center; gap:10px; min-height:28px; margin-top:10px; font:700 10px var(--titulo); letter-spacing:2px; text-transform:uppercase; color:var(--suave); }
+.lec-saltar{ font:700 10px var(--titulo); letter-spacing:1px; text-transform:uppercase; color:var(--cian); background:var(--panel-2); border:1px solid var(--linea); padding:6px 10px; cursor:pointer; }
+.lec-saltar:hover{ background:var(--cian); color:var(--fondo); }
+.identidad .average{ margin-top:2px; }
+
+.lec-senal{ margin-top:12px; }
+.lec-bloques{ display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; max-width:230px; margin:0 auto; }
+.lec-bloques i{ height:9px; background:var(--panel-2); border:1px solid var(--linea); }
+.lec-bloques i.on{ background:var(--lec); border-color:var(--lec); box-shadow:0 0 8px var(--lec); }
+.lec-nombre{ display:block; min-height:36px; margin-top:8px; font:900 13px/1.4 var(--titulo); letter-spacing:2px; text-transform:uppercase; color:var(--lec); text-shadow:0 0 12px var(--lec); text-wrap:balance; }
+
+[data-lec="estable"]{ --lec:#3dff8f; }
+[data-lec="moderado"]{ --lec:#00f0ff; }
+[data-lec="elevado"]{ --lec:#fcee0a; }
+[data-lec="advertencia"]{ --lec:#ff9a1f; }
+[data-lec="peligro"]{ --lec:#ff2b4e; }
+[data-lec="anomalia"]{ --lec:#ff2bd6; }
+[data-lec="fuera"]{ --lec:#ff2bd6; }
+[data-lec="sin"]{ --lec:#8b8fa8; }
+[data-lec="fuera"] .lec-nombre{ color:#fff; font-size:14px; text-shadow:1.5px 0 rgba(255,43,214,.85), -1.5px 0 rgba(0,240,255,.8); }
+[data-lec="fuera"] .lec-bloques i.on:nth-child(1), [data-lec="fuera"] .lec-bloques i.on:nth-child(2){ background:#8000ff; border-color:#8000ff; }
+[data-lec="fuera"] .lec-bloques i.on:nth-child(3){ background:#00f0ff; border-color:#00f0ff; }
+[data-lec="fuera"] .lec-bloques i.on:nth-child(4){ background:#3dff8f; border-color:#3dff8f; }
+[data-lec="fuera"] .lec-bloques i.on:nth-child(5){ background:#fcee0a; border-color:#fcee0a; }
+[data-lec="fuera"] .lec-bloques i.on:nth-child(6){ background:#ff9a1f; border-color:#ff9a1f; }
+[data-lec="fuera"] .lec-bloques i.on:nth-child(7){ background:#fff; border-color:#fff; }
+[data-lec="peligro"] .lec-nombre, [data-lec="anomalia"] .lec-nombre, [data-lec="fuera"] .lec-nombre{ animation:lec-pulso 1.5s ease-in-out infinite; }
+@keyframes lec-pulso{ 50%{ opacity:.72; } }
+
+/* Mientras se calcula: lo de abajo espera para no adelantar el resultado */
+.ficha.leyendo{ cursor:pointer; }
+.ficha.leyendo > :not(header){ opacity:0; pointer-events:none; }
+.ficha.revelada > :not(header){ animation:llegar .55s ease-out both; }
+.ficha.leyendo .stats .stat-bar i{ transition:none; }
+.ficha.leyendo .radar polygon, .ficha.leyendo .radar .r-punto{ transform-box:view-box; transform-origin:240px 190px; }
+
+/* Advertencia: parpadea el borde de la identidad */
+.identidad.lec-parpadeo::after{ content:""; position:absolute; inset:0; pointer-events:none; border:3px solid #ff9a1f; box-shadow:inset 0 0 34px rgba(255,154,31,.75); opacity:0; animation:lec-destello .45s ease-in-out 2; }
+@keyframes lec-destello{ 50%{ opacity:1; } }
+
+/* Peligro: temblor leve y borde rojo en la pantalla */
+.lec-temblor{ animation:lec-temblor .14s linear 5; }
+@keyframes lec-temblor{ 25%{ transform:translate(-4px, 2px); } 50%{ transform:translate(3px, -2px); } 75%{ transform:translate(-2px, -1px); } }
+.lec-borde{ position:fixed; inset:0; z-index:54; pointer-events:none; box-shadow:inset 0 0 90px 12px rgba(255,43,78,.85); opacity:0; animation:lec-destello .5s ease-in-out 2; }
+.lec-borde-largo{ animation:lec-destello .6s ease-in-out infinite; }
+
+/* Anomalía: la pantalla se glitchea */
+.lec-roto{ animation:lec-roto .25s steps(2) 4; }
+@keyframes lec-roto{ 0%,100%{ transform:none; } 30%{ transform:translateX(-9px) skewX(3deg); } 60%{ transform:translateX(7px) skewX(-4deg); } 80%{ transform:translateX(-3px) scaleY(1.01); } }
+.lec-glitch{ position:fixed; inset:0; z-index:54; overflow:hidden; pointer-events:none; }
+.lec-glitch i{ position:absolute; left:0; width:100%; background:linear-gradient(90deg, rgba(255,43,214,.34), transparent 35%, rgba(0,240,255,.3) 62%, transparent 90%); animation:lec-franja .36s steps(4) infinite; }
+@keyframes lec-franja{ 0%{ transform:translateX(-30%); opacity:.9; } 50%{ transform:translateX(24%); opacity:.35; } 100%{ transform:translateX(-8%); opacity:.8; } }
+
+/* Fuera de escala: la lectura se rompe */
+.lec-colapso{ animation:lec-roto .3s steps(3) infinite; }
+.lec-colapso .average{ text-shadow:7px 0 rgba(255,43,214,.9), -7px 0 rgba(0,240,255,.85); animation:lec-cifra .22s steps(2) infinite; }
+@keyframes lec-cifra{ 50%{ transform:scale(1.12, .86) skewX(-9deg); } }
+
+/* En celular la identidad se compacta para que la señal se vea sin bajar */
+@media (max-width:520px){
+  .identidad .avatar{ width:84px; height:84px; margin-bottom:8px; font-size:26px; }
+  .identidad .rank-letter{ font-size:46px; }
+  .lec-estado{ margin-top:4px; }
+  .lec-senal{ margin-top:8px; }
+  .lec-nombre{ margin-top:6px; min-height:20px; }
+}
+
+@media (prefers-reduced-motion:reduce){ .lec-borde, .lec-glitch{ display:none; } }
+.sin-fx .lec-borde, .sin-fx .lec-glitch{ display:none; }

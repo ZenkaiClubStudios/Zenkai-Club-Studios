@@ -83,6 +83,23 @@ const Sonido = (function(){
         tono(t, 80, 40, .6, "sine", .4);
       },
       aviso(t){ tono(t, 1320, 1320, .08, "square", .06); tono(t + .12, 1760, 1760, .12, "square", .06); },
+      contar(t, avance){ const f = 240 + (avance || 0) * 900; tono(t, f, f * 1.05, .035, "square", .022); },   // lectura de poder subiendo
+      nivel(t, n){                                            // un aviso distinto por cada nivel de señal
+        if(n <= 0) tono(t, 520, 520, .26, "sine", .16, 0, .025);
+        else if(n === 1) tono(t, 700, 700, .18, "triangle", .15);
+        else if(n === 2) tono(t, 1046.5, 1046.5, .17, "square", .07);
+        else if(n === 3){ tono(t, 1318.5, 1318.5, .1, "square", .085); tono(t + .15, 1318.5, 1318.5, .14, "square", .085); }
+        else if(n === 4){
+          for(let i = 0; i < 2; i++){ tono(t + i * .28, 560, 900, .14, "sawtooth", .11); tono(t + i * .28 + .14, 900, 560, .14, "sawtooth", .11); }
+          tono(t, 95, 45, .45, "sine", .32);
+        } else {
+          tono(t, 120, 34, n === 5 ? .8 : 1.3, "sine", .5);
+          ruido(t, n === 5 ? .45 : .9, "bandpass", 3200, 300, .15, 3);
+          for(let i = 0; i < 9; i++) tono(t + i * .04, 200 + Math.random() * 3000, 200 + Math.random() * 3000, .03, i % 2 ? "square" : "sawtooth", .05, lado());
+        }
+      },
+      sirena(t){ tono(t, 620, 1240, .27, "sawtooth", .1, -.45); tono(t + .27, 1240, 620, .26, "sawtooth", .1, .45); ruido(t, .13, "highpass", 2000, 5200, .06); },
+      lectura(t){ tono(t, 880, 880, .09, "triangle", .1); tono(t + .09, 1318.5, 1318.5, .22, "triangle", .1); },
       error(t){ tono(t, 190, 80, .28, "sawtooth", .18); tono(t, 196, 84, .28, "square", .09); }
     };
   }

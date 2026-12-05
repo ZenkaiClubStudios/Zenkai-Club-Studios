@@ -58,10 +58,6 @@ zk-l.al::after{ content:attr(data-g); position:absolute; left:50%; top:0; transf
 .entra .col-centro .monitor{ animation-delay:.12s; } .entra .col-der .monitor{ animation-delay:.24s; }
 @keyframes llegar{ from{ opacity:0; transform:translateX(-26px); } }
 @keyframes desplegar{ 0%{ opacity:0; transform:scaleY(.04); } 40%{ opacity:1; } 100%{ transform:none; } }
-.ficha.nueva .radar polygon, .ficha.nueva .radar .r-punto{ transform-box:view-box; transform-origin:240px 190px; animation:desde-centro .9s cubic-bezier(.2,.9,.25,1.2) both; }
-@keyframes desde-centro{ from{ transform:scale(0) rotate(-40deg); opacity:0; } }
-.ficha.nueva .stats .stat-bar i{ animation:llenar .9s ease-out; }
-.ficha.nueva > section, .ficha.nueva > div, .ficha.nueva .rejilla-ki > div{ animation:llegar .55s ease-out both; animation-delay:.18s; }
 
 .barrido{ position:fixed; inset:0; z-index:55; pointer-events:none; visibility:hidden; }
 .barrido i{ position:absolute; left:0; width:100%; opacity:0; }

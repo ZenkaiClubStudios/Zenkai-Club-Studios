@@ -18,7 +18,9 @@ function vistaFicha(app, id){
       '<header class="ficha-cabecera">' +
         '<div class="identidad panel">' + htmlAvatar(p, "avatar") +
           "<h1>" + esc(p.name) + "</h1><div class=\"creador\">Personaje de " + esc(p.creador) + "</div>" +
+          Lectura.htmlEstado() +
           '<div class="average" data-s="promedio"></div><div class="rank-card-top" data-s="rango"></div>' +
+          Lectura.htmlSenal() +
           '<div class="ki-display" data-s="kiDim"></div>' +
         "</div>" +
         '<div class="panel radar-panel radar"><div class="r-caja"><div class="aura" data-s="aura" aria-hidden="true"></div><div data-s="radar"></div></div><div data-s="radarPie"></div></div>' +
@@ -33,6 +35,7 @@ function vistaFicha(app, id){
       '<div class="enlaces" data-s="enlaces"></div>' +
     "</article>";
 
+  const ficha = app.querySelector(".ficha");
   const s = n => app.querySelector('[data-s="' + n + '"]');
   const cache = {};
   // Solo se toca el DOM de la sección que realmente cambió
@@ -45,6 +48,7 @@ function vistaFicha(app, id){
     poner("promedio", String(f.promedio));
     s("rango").className = "rank-card-top rank-" + f.rango.cls;
     poner("rango", '<div class="rank-letter">' + f.rango.letter + '</div><div class="rank-sub">' + f.rango.desc + "</div>");
+    Lectura.fijar(ficha, f.promedio);
     s("kiDim").className = "ki-display" + (e.hasVoid ? " devoured" : e.hasGold ? " dorado" : p.kiDimensional >= 5 ? " active" : "");
     poner("kiDim", textoKiDimensional(p, e));
     poner("stats", htmlStats(f));
@@ -94,31 +98,22 @@ function vistaFicha(app, id){
 
   pintar();
 
-  // Entrada: el gráfico se despliega y el promedio sube desde cero
-  const ficha = app.querySelector(".ficha");
-  let cuadro = 0;
-  if(!Alien.quieto()){
-    ficha.classList.add("nueva");
-    const meta = Number(cache.promedio), cifra = s("promedio"), t0 = performance.now();
-    if(Number.isFinite(meta)) (function subir(ahora){
-      if(cache.promedio !== String(meta)) return;          // el valor cambió: manda pintar()
-      const k = Math.min(1, Math.max(0, (ahora - t0) / 900));
-      cifra.textContent = String(Math.round(meta * (1 - Math.pow(1 - k, 3))));
-      if(k < 1) cuadro = requestAnimationFrame(subir);
-    })(t0);
-  }
-  const quitar = setTimeout(() => ficha.classList.remove("nueva"), 1100);
+  // Al entrar, los números suben desde cero; al terminar se repinta con los valores exactos
+  const lectura = Lectura.iniciar(ficha, calcularFicha(p), () => {
+    ["promedio", "rango", "stats"].forEach(n => delete cache[n]);
+    pintar();
+  });
 
   // El Ki de Vacío se drena una vez por segundo
   let reloj = null;
   if(p.kiVacio.active){
     reloj = setInterval(() => {
-      if(document.hidden) return;
+      if(document.hidden || lectura.activa()) return;
       const v = p.kiVacio;
       const cambio = calculateVoidRegenRate(v.nivelDestruccion, v.carga) - calculateVoidDrainRate(v.nivelDestruccion, v.carga);
       v.carga = Math.max(0, Math.min(100, v.carga + cambio));
       pintar();
     }, 1000);
   }
-  return () => { clearInterval(reloj); clearTimeout(quitar); cancelAnimationFrame(cuadro); };
+  return () => { clearInterval(reloj); lectura.cancelar(); };
 }

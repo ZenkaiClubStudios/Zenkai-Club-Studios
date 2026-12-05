@@ -59,6 +59,7 @@ cargarPersonajes([
 {"creador":"Tails","id":"vegito-la-fusion-perfecta","name":"Vegito - \"La Fusion Perfecta\"","stats":[114,110,120,112,118,110,44]},
 {"creador":"Goku Black","id":"vulcan-el-veterano-de-guerra","name":"Goku Black - \"El guerrero perfecto\"","stats":[92,93,94,85,74,68,50]},
 {"creador":"Rash","id":"rash-peleo-por-la-tierra","name":"Rash - Peleo por la Tierra","stats":[76,72,77,78,63,60,42]},
+{"creador":"Rash","id":"caos-el-primer-primordial","name":"Caos - El primer Primordial","stats":[87,62,87,92,51,95,41],"kiDimensional":22},
 {"creador":"DonArmando","id":"drake-guerrero-de-la-tierra","name":"Hand - El Guardian del Multiverso","stats":[92,90,92,98,79,86,41],"kiDimensional":28},
 {"creador":"Guest","id":"guest-un-angel-del-cielo","name":"Guest - Un angel del Cielo","stats":[86,79,76,73,84,83,40],"kiDimensional":3,"kiPuro":{"active":true,"tipo":"normal","rango":"angel","pureza":86,"corrupcion":0}},
 {"creador":"Elmsa","id":"ciam-el-mago-sangriento","name":"Ciam - El Mago Sangriento","stats":[20,19,18,23,85,19,64],"kiDimensional":18,"magia":{"active":true,"control":80,"tipo":"destructiva"}},

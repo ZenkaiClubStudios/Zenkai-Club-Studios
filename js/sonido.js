@@ -101,6 +101,17 @@ const Sonido = (function(){
       potenciar(t){ tono(t, 170, 760, .42, "sawtooth", .09, 0, .12); tono(t + .06, 340, 1520, .36, "square", .035, 0, .12); ruido(t, .4, "bandpass", 350, 3600, .1, 4, .2); },
       sirena(t){ tono(t, 620, 1240, .27, "sawtooth", .1, -.45); tono(t + .27, 1240, 620, .26, "sawtooth", .1, .45); ruido(t, .13, "highpass", 2000, 5200, .06); },
       lectura(t){ tono(t, 880, 880, .09, "triangle", .1); tono(t + .09, 1318.5, 1318.5, .22, "triangle", .1); },
+      latido(t){                                              // el poder oculto está por salir
+        [0, .22].forEach((d, i) => { tono(t + d, 92, 40, .17, "sine", .45 + i * .12); tono(t + d, 184, 90, .09, "triangle", .12); });
+      },
+      estallido(t){                                           // y sale de golpe
+        tono(t, 170, 28, 1.3, "sine", .55);
+        ruido(t, .9, "lowpass", 5200, 120, .28);
+        ruido(t, .75, "bandpass", 420, 6200, .12, 3, .25);
+        tono(t, 220, 1760, .85, "sawtooth", .06, -.35, .3);
+        tono(t + .01, 223, 1790, .85, "sawtooth", .06, .35, .3);
+        for(let i = 0; i < 14; i++){ const f = nota() * 2; tono(t + .08 + i * .055, f, f * 1.5, .06, "square", .024, lado()); }
+      },
       error(t){ tono(t, 190, 80, .28, "sawtooth", .18); tono(t, 196, 84, .28, "square", .09); }
     };
   }

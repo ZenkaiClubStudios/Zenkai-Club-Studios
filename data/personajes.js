@@ -17,7 +17,7 @@ cargarPersonajes([
 {"creador":"Sam","id":"sam-xeno","name":"Sam Xeno","stats":[67,68,71,59,63,53,45],"kiDimensional":4},
 {"creador":"Sam","id":"sam-el-guerrero-maldito","name":"Sam - El Guerrero Maldito","stats":[57,62,65,67,75,57,42],"kiDimensional":2,"kiDemonio":87},
 {"creador":"Sam","id":"sam-humano","name":"Sam - Humano","stats":[15,17,26,21,64,11,36]},
-{"creador":"Sam","id":"yurik","name":"Yurik","stats":[76,74,80,46,75,57,41],"kiDimensional":1,"kiPurgatorio":76},
+{"creador":"Sam","id":"yurik","name":"Yurik - El demonio de defendio a su pueblo","stats":[76,74,80,46,75,57,41],"kiDimensional":1,"kiPurgatorio":76},
 {"creador":"Eco","id":"andras","name":"Andras - El rey de una Dimension Olvidada","stats":[56,45,56,54,64,65,41],"kiDimensional":8,"magia":{"active":true,"control":64,"tipo":"constante"}},
 {"creador":"Eco","id":"astarot","name":"Astarot","stats":[67,65,74,56,66,57,47],"kiDimensional":32},
 {"creador":"Eco","id":"eco","name":"Eco","stats":[67,65,74,56,66,57,42],"kiDimensional":4},

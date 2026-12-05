@@ -62,5 +62,6 @@ cargarPersonajes([
 {"creador":"Guest","id":"guest-un-angel-del-cielo","name":"Guest - Un angel del Cielo","stats":[86,79,76,73,84,83,40],"kiDimensional":3,"kiPuro":{"active":true,"tipo":"normal","rango":"angel","pureza":86,"corrupcion":0}},
 {"creador":"Elmsa","id":"ciam-el-mago-sangriento","name":"Ciam - El Mago Sangriento","stats":[20,19,18,23,85,19,64],"kiDimensional":18,"magia":{"active":true,"control":80,"tipo":"destructiva"}},
 {"creador":"Noltem","id":"garou-el-cazador-de-heroes","name":"Garou - El cazador de heroes","stats":[124,103,118,119,100,140,48]},
+{"creador":"Ari192010","id":"azrael-el-guerrero","name":"Azrael - El guerrero","stats":[87,70,91,80,76,90,44]},
 {"creador":"Otros","id":"tai-long","name":"Tai Long","stats":[58,59,65,70,63,64,43],"kiVacio":{"active":true,"carga":80,"nivelDestruccion":7},"magia":{"active":false,"control":70,"tipo":"constante"}}
 ]);

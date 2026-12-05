@@ -40,7 +40,7 @@ cargarPersonajes([
 {"creador":"Max","id":"max","name":"Max - El Errante","stats":[74,68,80,76,65,80,43]},
 {"creador":"Tomaz","id":"tomaz","name":"Tomaz - El Guerrero","stats":[74,60,90,75,60,90,40]},
 {"creador":"Nexux","id":"nexux","name":"Nexux - El Desterrado","stats":[70,65,85,74,70,83,40]},
-{"creador":"Nexux","id":"shin","name":"Shin","stats":[96,84,96,80,83,90,40]},
+{"creador":"Nexux","id":"shin","name":"Shin - El Implacable","stats":[96,84,96,80,83,90,40]},
 {"creador":"Nexux","id":"loki-original","name":"Loki - Original","stats":[97,98,87,43,90,90,43],"kiPurgatorio":98},
 {"creador":"Nexux","id":"gogito-la-fusion-perfecta-de-dos-seres-perfectos","name":"Gogito - La Fusion Perfecta de Dos Seres Perfectos","stats":[189,157,187,156,140,180,49],"kiDimensional":4},
 {"creador":"Nexux","id":"derek","name":"Derek - Aprendiz de Heroe","stats":[86,85,78,52,89,80,40]},

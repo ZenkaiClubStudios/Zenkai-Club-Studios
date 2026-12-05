@@ -66,5 +66,6 @@ cargarPersonajes([
 {"creador":"Ari192010","id":"azrael-el-guerrero","name":"Azrael - El guerrero","stats":[87,70,91,80,76,90,44]},
 {"creador":"Kimsito","id":"zuki-el-rey-de-una-dimension","name":"Zuki - El Rey de una Dimension","stats":[46,36,32,27,75,32,48],"kiDimensional":9,"magia":{"active":true,"control":80,"tipo":"constante"}},
 {"creador":";))","id":"kamari-nino-mago","name":"Kamari - Niño Mago","stats":[20,17,15,13,64,16,42],"kiDimensional":10,"magia":{"active":false,"control":68,"tipo":"constante"}},
+{"creador":"Americano","id":"khuni-el-principe-del-infierno","name":"Khuni - El Principe del Infierno","stats":[150,142,200,181,93,173,40],"kiDimensional":3,"kiDemonio":95},
 {"creador":"Otros","id":"tai-long","name":"Tai Long","stats":[58,59,65,70,63,64,43],"kiVacio":{"active":true,"carga":80,"nivelDestruccion":7},"magia":{"active":false,"control":70,"tipo":"constante"}}
 ]);

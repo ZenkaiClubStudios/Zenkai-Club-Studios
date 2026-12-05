@@ -28,7 +28,7 @@ cargarPersonajes([
 {"creador":"Spreen","id":"granola-oc-multiverso","name":"Granola - OC: Multiverso","stats":[87,60,71,86,98,78,39],"kiDimensional":2},
 {"creador":"Spreen","id":"gravedad-el-tercer-primordial","name":"Gravedad - El tercer Primordial","stats":[86,57,91,96,54,80,38],"kiDimensional":23},
 {"creador":"Spreen","id":"king-el-dios-corrupto","name":"King - El Dios Corrupto","stats":[83,74,76,85,61,78,41],"kiDimensional":2},
-{"creador":"Kj","id":"agathion","name":"Agathion","stats":[35,32,34,21,64,11,57],"kiDimensional":10,"magia":{"active":true,"control":83,"tipo":"constante"},"kiPuro":{"active":false,"tipo":"normal","rango":"angel","pureza":50,"corrupcion":25}},
+{"creador":"Kj","id":"agathion","name":"Agathion - Protector de la Ruina","stats":[35,32,34,21,64,11,57],"kiDimensional":10,"magia":{"active":true,"control":83,"tipo":"constante"},"kiPuro":{"active":false,"tipo":"normal","rango":"angel","pureza":50,"corrupcion":25}},
 {"creador":"Kj","id":"dani-el-humano","name":"Dani - El humano","stats":[23,27,14,25,57,23,31],"magia":{"active":false,"control":83,"tipo":"constante"},"kiPuro":{"active":false,"tipo":"normal","rango":"angel","pureza":50,"corrupcion":25}},
 {"creador":"Kj","id":"kai","name":"Kai","stats":[67,68,75,53,35,55,31],"kiDimensional":3,"magia":{"active":false,"control":83,"tipo":"constante"},"kiPuro":{"active":false,"tipo":"normal","rango":"angel","pureza":50,"corrupcion":25}},
 {"creador":"Bauti","id":"bauti","name":"Bauti","stats":[71,73,74,76,68,75,32],"kiDimensional":2,"magia":{"active":false,"control":83,"tipo":"constante"},"kiPuro":{"active":true,"tipo":"normal","rango":"angel","pureza":82,"corrupcion":25}},

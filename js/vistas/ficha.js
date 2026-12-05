@@ -99,7 +99,8 @@ function vistaFicha(app, id){
   pintar();
 
   // Al entrar, los números suben desde cero; al terminar se repinta con los valores exactos
-  const lectura = Lectura.iniciar(ficha, calcularFicha(p), () => {
+  const inicial = calcularFicha(p);
+  const lectura = Lectura.iniciar(ficha, inicial, seriesRadar(p, inicial.e), () => {
     ["promedio", "rango", "stats"].forEach(n => delete cache[n]);
     pintar();
   });

@@ -1,7 +1,7 @@
 /* Lectura de poder: señal por niveles y efectos mientras suben los números */
 
 .lec-estado{ display:flex; justify-content:center; align-items:center; gap:10px; min-height:28px; margin-top:10px; font:700 10px var(--titulo); letter-spacing:2px; text-transform:uppercase; color:var(--suave); }
-.lec-saltar{ font:700 10px var(--titulo); letter-spacing:1px; text-transform:uppercase; color:var(--cian); background:var(--panel-2); border:1px solid var(--linea); padding:6px 10px; cursor:pointer; }
+.lec-saltar{ flex-shrink:0; white-space:nowrap; font:700 10px var(--titulo); letter-spacing:1px; text-transform:uppercase; color:var(--cian); background:var(--panel-2); border:1px solid var(--linea); padding:6px 10px; cursor:pointer; }
 .lec-saltar:hover{ background:var(--cian); color:var(--fondo); }
 .identidad .average{ margin-top:2px; }
 
@@ -34,7 +34,12 @@
 .ficha.leyendo > :not(header){ opacity:0; pointer-events:none; }
 .ficha.revelada > :not(header){ animation:llegar .55s ease-out both; }
 .ficha.leyendo .stats .stat-bar i{ transition:none; }
-.ficha.leyendo .radar polygon, .ficha.leyendo .radar .r-punto{ transform-box:view-box; transform-origin:240px 190px; }
+.ficha.leyendo .radar polygon, .ficha.leyendo .radar .r-punto{ transition:opacity .25s; }
+
+/* Mientras crece un potenciador, se nota cuál es y qué estadísticas mueve */
+.identidad.lec-potencia .lec-estado span{ letter-spacing:.5px; text-wrap:balance; color:var(--lec-ki); text-shadow:0 0 10px var(--lec-ki); }
+.ficha.leyendo .stat-value.lec-sube{ color:var(--lec-ki); text-shadow:0 0 8px var(--lec-ki); }
+.r-leyenda button.lec-activa{ border-color:var(--lec-ki); box-shadow:0 0 10px var(--lec-ki); }
 
 /* Advertencia: parpadea el borde de la identidad */
 .identidad.lec-parpadeo::after{ content:""; position:absolute; inset:0; pointer-events:none; border:3px solid #ff9a1f; box-shadow:inset 0 0 34px rgba(255,154,31,.75); opacity:0; animation:lec-destello .45s ease-in-out 2; }
@@ -58,6 +63,23 @@
 .lec-colapso .average{ text-shadow:7px 0 rgba(255,43,214,.9), -7px 0 rgba(0,240,255,.85); animation:lec-cifra .22s steps(2) infinite; }
 @keyframes lec-cifra{ 50%{ transform:scale(1.12, .86) skewX(-9deg); } }
 
+/* Poder oculto: tras la falsa calma, un latido y el estallido */
+.identidad.lec-latido{ animation:lec-latido .45s ease-in-out; }
+@keyframes lec-latido{ 16%{ transform:scale(1.035); } 36%{ transform:scale(1); } 62%{ transform:scale(1.06); } }
+.identidad.lec-oculto{ animation:lec-aura .42s ease-in-out infinite alternate; }
+@keyframes lec-aura{ from{ box-shadow:0 0 12px var(--lec); } to{ box-shadow:0 0 40px var(--lec), inset 0 0 32px var(--lec); } }
+.identidad.lec-oculto .lec-estado span{ font-size:12px; color:#fff; text-shadow:0 0 12px var(--lec), 0 0 4px var(--lec); }
+.lec-fogonazo{ position:fixed; inset:0; z-index:54; pointer-events:none; background:radial-gradient(circle at 50% 40%, rgba(255,255,255,.8), rgba(255,255,255,.22) 45%, transparent 78%); animation:lec-fogonazo .65s ease-out both; }
+@keyframes lec-fogonazo{ 0%{ opacity:0; } 12%{ opacity:1; } 100%{ opacity:0; } }
+.lec-ondas{ position:absolute; inset:0; z-index:2; overflow:hidden; pointer-events:none; }
+.lec-ondas i{ position:absolute; left:50%; top:50%; width:44px; height:44px; margin:-22px; border:2px solid #fff; border-radius:50%; box-shadow:0 0 14px currentColor, inset 0 0 14px currentColor; color:#fff; animation:lec-onda .85s ease-out both; }
+.lec-ondas i:nth-child(2){ border-color:#ff2bd6; color:#ff2bd6; animation-delay:.16s; }
+.lec-ondas i:nth-child(3){ border-color:#00f0ff; color:#00f0ff; animation-delay:.32s; }
+@keyframes lec-onda{ from{ transform:scale(.2); opacity:1; } to{ transform:scale(12); opacity:0; } }
+
+/* Que ningún aviso suelto tape la lectura en pleno momento */
+body:has(.ficha.leyendo) .intercepto{ display:none; }
+
 /* En celular la identidad se compacta para que la señal se vea sin bajar */
 @media (max-width:520px){
   .identidad .avatar{ width:84px; height:84px; margin-bottom:8px; font-size:26px; }
@@ -67,5 +89,5 @@
   .lec-nombre{ margin-top:6px; min-height:20px; }
 }
 
-@media (prefers-reduced-motion:reduce){ .lec-borde, .lec-glitch{ display:none; } }
-.sin-fx .lec-borde, .sin-fx .lec-glitch{ display:none; }
+@media (prefers-reduced-motion:reduce){ .lec-borde, .lec-glitch, .lec-fogonazo, .lec-ondas{ display:none; } }
+.sin-fx .lec-borde, .sin-fx .lec-glitch, .sin-fx .lec-fogonazo, .sin-fx .lec-ondas{ display:none; }

@@ -24,7 +24,7 @@ cargarPersonajes([
 {"creador":"Eco","id":"ice-guardian-de-lu","name":"Ice - Guardian de Lu","stats":[87,82,78,43,76,85,32],"kiPurgatorio":76},
 {"creador":"Eco","id":"ryu-hijo-de-astarot","name":"Ryu - Hijo de Astarot","stats":[76,72,79,67,64,78,37],"kiDimensional":8},
 {"creador":"Spreen","id":"dante-el-guardian-del-tiempo","name":"Dante - El Guardian Del Tiempo","stats":[87,91,86,96,75,78,42],"kiDimensional":28},
-{"creador":"Spreen","id":"gon","name":"Gon","stats":[64,57,76,80,60,78,40],"kiDimensional":2},
+{"creador":"Spreen","id":"gon","name":"Gon - Grace","stats":[64,57,76,80,60,78,40],"kiDimensional":2},
 {"creador":"Spreen","id":"granola-oc-multiverso","name":"Granola - OC: Multiverso","stats":[87,60,71,86,98,78,39],"kiDimensional":2},
 {"creador":"Spreen","id":"gravedad-el-tercer-primordial","name":"Gravedad - El tercer Primordial","stats":[86,57,91,96,54,80,38],"kiDimensional":23},
 {"creador":"Spreen","id":"king-el-dios-corrupto","name":"King - El Dios Corrupto","stats":[83,74,76,85,61,78,41],"kiDimensional":2},

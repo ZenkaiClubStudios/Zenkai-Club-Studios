@@ -1,5 +1,5 @@
 // Vista de inicio: puesto de mando con menú, consola y monitores
-const Consola = { lineas: [], pendientes: [], arrancada: false, historial: [] };
+const Consola = { lineas: [], pendientes: [], arrancada: false, historial: [], altura: 0 };
 
 const sinTildes = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 
@@ -59,7 +59,7 @@ function vistaInicio(app){
         '<section class="monitor terminal"><div class="barra-terminal"><h3 class="consola-titulo">Consola de mando</h3><span class="luces"><i></i><i></i><i></i></span></div>' +
           '<div class="salida" role="log" aria-live="polite"></div>' +
           '<form class="entrada"><label for="orden">zk@mando:~$</label><input id="orden" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="escribe ayuda"><button type="submit">Enviar</button></form>' +
-          '<div class="rapidos">' + ["ayuda", "top", "creadores", "aleatorio", "matrix"].map(c => '<button type="button" data-orden="' + c + '">' + c + "</button>").join("") + "</div>" +
+          '<div class="rapidos">' + ["ayuda", "top", "top completo", "creadores", "aleatorio", "matrix"].map(c => '<button type="button" data-orden="' + c + '">' + c + "</button>").join("") + "</div>" +
         "</section>" +
         '<section class="monitor senal"><h3>Señal del multiverso</h3><canvas class="onda" aria-hidden="true"></canvas><pre class="hexa" aria-hidden="true"></pre></section>' +
       "</div>" +
@@ -82,7 +82,9 @@ function vistaInicio(app){
     d.className = "linea " + (l.clase || "");
     d.innerHTML = l.html;
     salida.appendChild(d);
-    salida.scrollTop = salida.scrollHeight;
+    // el ranking completo se muestra desde el primer puesto; lo demás, desde el final
+    if(l.clase === "ranking") salida.scrollTop += d.getBoundingClientRect().top - salida.getBoundingClientRect().top - 40;
+    else salida.scrollTop = salida.scrollHeight;
     return d;
   }
   function escribir(html, clase){
@@ -101,6 +103,7 @@ function vistaInicio(app){
     if(Alien.quieto()) return siguiente();
     if(l.clase === "orden") Sonido.tocar("tecla");
     else { Alien.traducir(d, 260); Sonido.tocar("tecla"); }
+    if(l.clase === "ranking") [...d.querySelectorAll(".cmd")].slice(0, 12).forEach((a, i) => Alien.traducir(a, 350 + i * 70));
     relojLinea = setTimeout(siguiente, 75);
   }
   Consola.lineas.forEach(pintar);
@@ -131,12 +134,21 @@ function vistaInicio(app){
     xs.slice(0, max || 12).forEach(x => escribir("&nbsp;&nbsp;" + enlace(x) + " <span>" + esc(x.p.creador) + " · " + x.f.rango.letter + " " + esc(String(x.f.promedio)) + "</span>"));
     if(xs.length > (max || 12)) escribir("&nbsp;&nbsp;… y " + (xs.length - (max || 12)) + " más");
   };
+  // Todos en un solo bloque (así el límite de líneas de la consola no lo recorta).
+  // Quienes empatan en promedio comparten puesto; los que no tengan número van al final.
+  function rankingCompleto(){
+    const fila = (x, puesto) => "<li><i>" + puesto + "</i>" + enlace(x) + "<small>" + esc(x.p.creador) + '</small><b class="rank-' + x.f.rango.cls + '">' + x.f.rango.letter + " · " + esc(String(x.f.promedio)) + "</b></li>";
+    let puesto = 0;
+    const medidos = ranking.map((x, i) => { if(!i || x.f.promedio !== ranking[i - 1].f.promedio) puesto = i + 1; return fila(x, puesto); });
+    const sinMedir = todos.filter(x => typeof x.f.promedio !== "number").map(x => fila(x, "—"));
+    escribir("<p>&gt; ranking completo · " + todos.length + " personajes</p><ol>" + medidos.concat(sinMedir).join("") + "</ol><p>&gt; fin del ranking</p>", "ranking");
+  }
   const interruptor = (id, activo, quiere) => { if(quiere === undefined || quiere !== activo) document.getElementById(id).click(); };
 
   const ORDENES = {
     ayuda(){
       [["niveles [creador]", "abrir los niveles de poder"], ["abrir nombre", "abrir un expediente (o escribe solo el nombre)"], ["buscar texto", "listar coincidencias"],
-       ["top", "los diez más poderosos"], ["creadores", "lista de creadores"], ["aleatorio", "un expediente al azar"], ["noticias", "abrir las noticias"],
+       ["top", "los diez más poderosos"], ["top completo", "el ranking de todos los personajes"], ["creadores", "lista de creadores"], ["aleatorio", "un expediente al azar"], ["noticias", "abrir las noticias"],
        ["sonido on/off", "audio"], ["fx on/off", "animaciones"], ["matrix", "?"], ["limpiar", "borrar la pantalla"]]
         .forEach(o => escribir("<b>" + o[0] + "</b> <span>" + o[1] + "</span>", "ayuda"));
     },
@@ -149,7 +161,10 @@ function vistaInicio(app){
     creadores(){
       CREADORES.forEach(c => escribir('&nbsp;&nbsp;<a class="cmd" href="#/niveles/' + encodeURIComponent(c) + '">' + esc(c) + "</a> <span>" + todos.filter(x => x.p.creador === c).length + " expedientes</span>"));
     },
-    top(){ escribir("&gt; ranking de poder", "ok"); listar(ranking, 10); },
+    top(arg){
+      if(sinTildes(arg || "") === "completo") return rankingCompleto();
+      escribir("&gt; ranking de poder", "ok"); listar(ranking, 10);
+    },
     aleatorio(){ if(!todos.length) return fallo("no hay expedientes"); const x = azar(todos); ir("#/p/" + encodeURIComponent(x.p.id), "abriendo " + esc(x.p.name) + " ..."); },
     buscar(arg){
       const r = buscarPersonajes(todos, arg || "");
@@ -302,8 +317,14 @@ function vistaInicio(app){
   dibujarOnda(0);
   limpiezas.push(Reloj.cada(70, ms => { if(!Alien.quieto()) dibujarOnda(ms); }));
 
+  // si se volvió desde un expediente abierto en el ranking, se queda donde iba;
+  // se hace un cuadro después, cuando el router ya le dio a la pantalla su ancho definitivo
+  const ultima = Consola.lineas[Consola.lineas.length - 1];
+  if(ultima && ultima.clase === "ranking") requestAnimationFrame(() => { if(vivo) salida.scrollTop = Consola.altura; });
+
   return () => {
     vivo = false;
+    Consola.altura = salida.scrollTop;
     clearTimeout(relojLinea);
     // lo que faltaba por escribir queda guardado en la pantalla
     Consola.lineas.push(...Consola.pendientes.splice(0));

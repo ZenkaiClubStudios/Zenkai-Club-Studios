@@ -72,6 +72,14 @@ body[data-vista="inicio"] .cabecera{ padding-inline:max(16px, calc((100vw - 1720
 .linea.ayuda b{ color:var(--amarillo); display:inline-block; min-width:18ch; }
 .cmd{ font:inherit; color:var(--rango, var(--cian)); background:none; border:0; padding:0; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 .cmd:hover{ background:var(--cian); color:var(--fondo); }
+/* comando «top completo»: puesto | nombre y creador | rango y promedio */
+.linea.ranking p{ margin:0; color:var(--suave); }
+.linea.ranking ol{ margin:4px 0 6px; padding:0; list-style:none; }
+.linea.ranking li{ display:grid; grid-template-columns:3ch minmax(0, 1fr) auto; column-gap:10px; align-items:center; padding:5px 0; line-height:1.35; border-bottom:1px solid rgba(0,240,255,.13); }
+.linea.ranking li i{ grid-column:1; grid-row:1 / span 2; font-style:normal; font-weight:700; text-align:right; color:var(--amarillo); }
+.linea.ranking li .cmd{ grid-column:2; grid-row:1; justify-self:start; text-align:left; }
+.linea.ranking li small{ grid-column:2; grid-row:2; font-size:12px; color:var(--suave); }
+.linea.ranking li b{ grid-column:3; grid-row:1 / span 2; white-space:nowrap; color:var(--rango); }
 .entrada{ display:flex; align-items:center; gap:10px; padding:8px 10px 8px 14px; border-top:1px solid var(--linea); }
 .entrada label{ font:700 14px ui-monospace, Consolas, monospace; color:var(--magenta); white-space:nowrap; }
 .entrada input{ flex:1; min-width:0; font:600 16px ui-monospace, Consolas, monospace; color:#fff; background:transparent; border:0; padding:7px 0; caret-color:var(--amarillo); }
@@ -123,7 +131,8 @@ body[data-vista="inicio"] .cabecera{ padding-inline:max(16px, calc((100vw - 1720
 @media (max-width:819px){
   .hud{ display:flex; flex-direction:column; }
   .col{ display:contents; }
-  .hero{ order:0; } .accesos{ order:1; } .terminal{ order:2; flex:none; height:440px; } .vivo{ order:3; } .amenazas{ order:4; flex:none; }
+  .hero{ order:0; } .accesos{ order:1; } .terminal{ order:2; flex:none; } .vivo{ order:3; } .amenazas{ order:4; flex:none; }
+  .salida{ flex:none; height:260px; }  /* la terminal crece si los botones rápidos ocupan más filas */
   .radar-tactico{ order:5; flex:none; } .senal{ order:6; } .cinta{ order:7; }
   .acceso{ min-height:104px; } .acceso:hover{ transform:none; }
   .entrada label{ font-size:0; } .entrada label::after{ content:"$"; font-size:15px; }

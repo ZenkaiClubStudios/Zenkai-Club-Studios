@@ -69,6 +69,6 @@ cargarPersonajes([
 {"creador":";))","id":"kamari-nino-mago","name":"Kamari - Niño Mago","stats":[20,17,15,13,64,16,42],"kiDimensional":10,"magia":{"active":true,"control":68,"tipo":"constante"}},
 {"creador":"Americano","id":"khuni-el-principe-del-infierno","name":"Khuni - El Principe del Infierno","stats":[150,142,200,181,93,173,40],"kiDimensional":3,"kiDemonio":95},
 {"creador":"Desconocido","id":"tiempo-el-segundo-primordial","name":"Tiempo - El Segundo Primordial","stats":[67,98,91,67,78,58,51],"kiDimensional":18},
-{"creador":"MasterToxic","id":"vulcan-veterano-de-guerra","name":"Vulcan - Veterano de Guerra","stats":[78,79,93,47,80,91,47],"kiPurgatorio":86},
+{"creador":"MasterToxic","id":"vulcan-veterano-de-guerra","name":"Vulcan - Veterano de Guerra","stats":[91,92,93,47,99,91,47],"kiPurgatorio":72},
 {"creador":"Otros","id":"tai-long","name":"Tai Long","stats":[58,59,65,70,63,64,43],"kiVacio":{"active":true,"carga":80,"nivelDestruccion":7},"magia":{"active":false,"control":70,"tipo":"constante"}}
 ]);

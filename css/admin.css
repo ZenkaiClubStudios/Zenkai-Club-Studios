@@ -89,7 +89,17 @@ input[type=checkbox]{ width:19px; height:19px; accent-color:var(--magenta); flex
 .previa-nivel{ display:flex; justify-content:center; align-items:center; gap:22px; text-align:center; }
 .previa-nivel .average{ font-size:46px; margin-top:0; }
 .previa-nivel .rank-letter{ font-size:44px; }
-.previa-amenaza{ text-align:center; color:var(--suave); }
+.previa > * + *{ margin-top:14px; }
+.previa *, .previa *::before, .previa *::after{ animation:none !important; }
+.previa .panel{ clip-path:none; padding:14px; }
+.previa .exp-claves{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+.previa .exp-clave{ padding:10px 12px; }
+.previa .exp-clave strong{ font-size:17px; }
+.previa .exp-rejilla{ grid-template-columns:minmax(0,1fr); gap:14px; }
+.previa .exp-frase{ font-size:18px; }
+.previa .exp-barra{ height:38px; }
+.previa .exp-cifra{ font-size:30px; }
+.previa .exp-titulo{ font-size:17px; }
 .previa .stat-bar{ display:none; }
 .previa .stat-name{ width:auto; }
 .previa .r-etiqueta{ font-size:17px; }

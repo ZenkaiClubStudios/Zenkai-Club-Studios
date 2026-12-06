@@ -6,7 +6,7 @@ const Expediente = (function(){
   const RANGOS = [[0, "F"], [30, "E"], [40, "D"], [50, "C"], [60, "B"], [70, "A"], [80, "S"], [85, "SS"], [95, "Z"], [200, "Z+"]];
 
   // Todos los personajes ya calculados, para saber en qué puesto queda cada uno
-  const registro = () => PERSONAJES.map(r => { const p = crearPersonaje(r.creador, r.datos); return { p, f: calcularFicha(p) }; });
+  const registro = lista => (lista ? lista.map(d => ({ creador: d.creador, datos: d })) : PERSONAJES).map(r => { const p = crearPersonaje(r.creador, r.datos); return { p, f: calcularFicha(p) }; });
   const corto = nombre => String(nombre).split(/\s+[-–]\s+/)[0];
   const cuantos = n => n === 0 ? "Nadie le gana ahí" : n === 1 ? "Solo 1 le gana ahí" : n + " le ganan ahí";
 
@@ -17,7 +17,8 @@ const Expediente = (function(){
               : '<div class="exp-clave ' + clase + '">' + dentro + "</div>";
   }
 
-  function claves(p, f, reg){
+  function claves(p, f, reg, opc){
+    const enlaces = !opc || opc.enlaces !== false;
     const otros = reg.filter(x => x.p.id !== p.id);
     const medidos = otros.filter(x => typeof x.f.promedio === "number");
     const medido = typeof f.promedio === "number";
@@ -30,7 +31,7 @@ const Expediente = (function(){
       if(x){
         const d = Math.abs(x.f.promedio - f.promedio);
         rival = clave("rival", arriba[0] ? "Por alcanzar" : "Le pisa los talones", esc(corto(x.p.name)),
-          x.f.promedio + (d ? " · a " + d + (d === 1 ? " punto" : " puntos") : " · empate") + " ›", x.p.id);
+          x.f.promedio + (d ? " · a " + d + (d === 1 ? " punto" : " puntos") : " · empate") + (enlaces ? " ›" : ""), enlaces ? x.p.id : null);
       }
     } else puesto = clave("puesto", "Puesto en el registro", "??", "no se puede medir");
 
@@ -243,6 +244,17 @@ const Expediente = (function(){
       informe: parrafo(getPurgatoryDesc(p.kiPurgatorio)) + h.informe });
   }
 
+  // Versión sin controles del Vacío, para el panel de control (en la ficha tiene sus propios deslizadores)
+  function vacio(p, f){
+    if(!p.kiVacio.active) return "";
+    const v = p.kiVacio, estado = getVoidChargeStatus(v.carga);
+    return carta({ id: "vacio", clase: "ki-panel void-ki-display", tema: "Ki de Vacío " + nota + "夜 Yoru</small>", cifra: Math.round(v.carga) + "%",
+      titulo: '<span style="color:' + estado.color + '">Estado: ' + estado.status + "</span>", linea: estado.desc,
+      extra: '<div class="medidor"><div class="void-ki-bar' + (v.carga >= 90 ? " auto-regulating" : "") + '" style="width:' + v.carga + '%"></div></div>' +
+        '<div class="dato">Nivel: ' + getVoidDestructionLevel(v.nivelDestruccion) + " (" + v.nivelDestruccion + "/10)</div>",
+      informe: parrafo("Tu Ki normal ha sido absorbido por el vacío. Debes destruir constantemente para mantener tu poder. La destrucción es tu única fuente de energía.") });
+  }
+
   function dorado(p, f){
     if(!p.poderDorado.active) return "";
     const devorado = f.e.hasVoid, pct = p.poderDorado.porcentaje;
@@ -323,10 +335,10 @@ const Expediente = (function(){
       }
       aplicar();
       const titulo = b.closest(".exp-carta") && b.closest(".exp-carta").querySelector(".exp-titulo");
-      if(titulo && abiertos.has(id)) Alien.traducir(titulo, 500);
+      if(titulo && abiertos.has(id) && typeof Alien !== "undefined") Alien.traducir(titulo, 500);
     });
     return aplicar;
   }
 
-  return { registro, claves, fuentes, origen, rango, mente, demonio, purgatorio, dorado, magia, espiritual, puro, activar };
+  return { registro, claves, fuentes, origen, rango, mente, vacio, demonio, purgatorio, dorado, magia, espiritual, puro, activar };
 })();

@@ -332,6 +332,14 @@
     if(!pendiente) pendiente = requestAnimationFrame(() => { pendiente = 0; pintarPrevia(); });
   }
 
+  // Los 69 ya calculados, con la lista de trabajo del panel (incluye lo que aún no se publica)
+  let regFirma = "", regLista = [];
+  function registroPrevio(){
+    const firma = JSON.stringify(E.lista);
+    if(firma !== regFirma){ regFirma = firma; regLista = Expediente.registro(E.lista); }
+    return regLista;
+  }
+
   function pintarPrevia(){
     const caja = $("#previa");
     if(!caja) return;
@@ -341,15 +349,19 @@
     b.creador = b.creador.trim() || "Otros";
     b.stats = b.stats.map(v => { const x = Datos.valorStat(v); return x === null ? 0 : x; });
     b.logoPath = b.logoPath.trim();
-    const p = crearPersonaje(b.creador, b), f = calcularFicha(p), c = calcularComparativa(p);
+    b.id = E.ed.id || "";   // así su versión guardada no cuenta dos veces en el puesto
+    const p = crearPersonaje(b.creador, b), f = calcularFicha(p), X = Expediente;
     caja.innerHTML = "<h3>Vista previa en vivo</h3>" +
       '<div class="previa-cabeza">' + avatar(p, "mini grande") + "<div><strong>" + esc(p.name) + "</strong><small>Personaje de " + esc(p.creador) + "</small></div></div>" +
       '<div class="previa-nivel rank-' + f.rango.cls + '"><div class="average">' + esc(String(f.promedio)) + '</div><div><div class="rank-letter">' + f.rango.letter + '</div><div class="rank-sub">' + f.rango.desc + "</div></div></div>" +
       '<div class="ki-display">' + textoKiDimensional(p, f.e) + "</div>" +
-      (c.desconocida ? "" : '<p class="previa-amenaza">' + c.amenaza.texto + " · depende de " + c.dominante.nombre + "</p>") +
       '<div class="radar"><div data-radar></div><div data-pie></div></div>' +
-      '<div class="stats"><table>' + htmlStats(f) + "</table></div>";
+      '<div class="stats"><table>' + htmlStats(f) + "</table></div>" +
+      '<div class="exp-claves">' + X.claves(p, f, registroPrevio(), { enlaces: false }) + "</div>" + X.origen(p, f) +
+      '<div class="exp-rejilla">' + ["vacio", "dorado", "demonio", "purgatorio", "magia", "espiritual", "puro", "mente"].map(n => X[n](p, f)).join("") + X.rango(p, f, registroPrevio()) + "</div>";
     dibujarRadar(caja.querySelector("[data-radar]"), caja.querySelector("[data-pie]"), STAT_NAMES, seriesRadar(p, f.e), E.ocultas);
+    if(!caja.informes) caja.informes = X.activar(caja);   // los informes se abren y cierran también aquí
+    caja.informes();
   }
 
   // ============ Guardar, borrar, duplicar ============

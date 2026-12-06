@@ -13,6 +13,7 @@
 .pure-display.maligno{ --acento:#ff7878; --borde:rgba(255,60,60,.65); --tinte:rgba(139,0,0,.42); }
 
 .dato{ font-size:16px; font-weight:700; color:var(--acento); }
+.devoured{ opacity:.45; }
 .medidor{ height:16px; margin:10px 0; background:rgba(0,0,0,.5); border:1px solid var(--borde, var(--linea)); overflow:hidden; }
 .medidor > div{ height:100%; animation:llenar .6s ease-out; transform-origin:left; }
 @keyframes llenar{ from{ transform:scaleX(0); } }

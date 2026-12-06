@@ -87,18 +87,18 @@ function applyPureKiBoost(statValue, pureBoost, statName, pureData){
 
 function getPureKiWarning(tipo, pureza, corrupcion){
   if(tipo === "maligno"){
-    return "🔴 CORRUPCIÓN DEL KI PURO: Tu Ki Puro ha sido corrompido por La Presentadora. La tristeza, rencor o sed de venganza han transformado tu esencia angelical en algo errático e inestable. Tu mentalidad se vuelve agresiva y tu poder crece con tu corrupción, pero pierdes claridad mental.";
+    return "CORRUPCIÓN DEL KI PURO: Tu Ki Puro ha sido corrompido por La Presentadora. La tristeza, rencor o sed de venganza han transformado tu esencia angelical en algo errático e inestable. Tu mentalidad se vuelve agresiva y tu poder crece con tu corrupción, pero pierdes claridad mental.";
   }
   
   if(tipo === "purgatorio"){
-    return "🩵 KI PURO DEL PURGATORIO: Tu Ki Puro nace de la felicidad y tiene un brillo más resplandeciente. A diferencia del Ki de Demonio del Purgatorio (nacido de tristeza), tu poder proviene de emociones positivas, otorgándote control y equilibrio únicos.";
+    return "KI PURO DEL PURGATORIO: Tu Ki Puro nace de la felicidad y tiene un brillo más resplandeciente. A diferencia del Ki de Demonio del Purgatorio (nacido de tristeza), tu poder proviene de emociones positivas, otorgándote control y equilibrio únicos.";
   }
   
   if(pureza < 60){
-    return "⚠️ REQUISITO DE PUREZA: Tu corazón no es lo suficientemente puro. El Ki Puro requiere bondad y pureza absoluta para manifestarse correctamente. Sin un corazón puro, el Ki puede escaparse de tus manos o no responder a tu voluntad.";
+    return "REQUISITO DE PUREZA: Tu corazón no es lo suficientemente puro. El Ki Puro requiere bondad y pureza absoluta para manifestarse correctamente. Sin un corazón puro, el Ki puede escaparse de tus manos o no responder a tu voluntad.";
   }
   
-  return "✨ CORAZÓN PURO: Tu bondad y pureza te permiten manifestar el Ki Puro correctamente. Solo aquellos con corazones buenos pueden percibir y dominar esta energía celestial.";
+  return "CORAZÓN PURO: Tu bondad y pureza te permiten manifestar el Ki Puro correctamente. Solo aquellos con corazones buenos pueden percibir y dominar esta energía celestial.";
 }
 
 function getPureCognitiveEffect(pureData, intelligenceValue){
@@ -106,7 +106,7 @@ function getPureCognitiveEffect(pureData, intelligenceValue){
     const intelligenceLoss = Math.round((pureData.corrupcion / 100) * intelligenceValue * 0.3);
     return {
       loss: intelligenceLoss,
-      description: "🔴 Corrupción Maligna: La corrupción de La Presentadora nubla tu juicio. Tu mentalidad agresiva e inestable reduce tu capacidad de razonamiento estratégico en " + intelligenceLoss + " puntos. El poder viene con caos mental."
+      description: "Corrupción Maligna: La corrupción de La Presentadora nubla tu juicio. Tu mentalidad agresiva e inestable reduce tu capacidad de razonamiento estratégico en " + intelligenceLoss + " puntos. El poder viene con caos mental."
     };
   }
   
@@ -114,13 +114,13 @@ function getPureCognitiveEffect(pureData, intelligenceValue){
     const intelligenceGain = Math.round((pureData.rango === "arcangel" ? 0.15 : 0.10) * intelligenceValue);
     return {
       gain: intelligenceGain,
-      description: "🩵 Felicidad Celestial: El Ki Puro del Purgatorio, nacido de la felicidad, ilumina tu mente. Tu serenidad positiva aumenta tu capacidad cognitiva en " + intelligenceGain + " puntos, otorgándote claridad y sabiduría."
+      description: "Felicidad Celestial: El Ki Puro del Purgatorio, nacido de la felicidad, ilumina tu mente. Tu serenidad positiva aumenta tu capacidad cognitiva en " + intelligenceGain + " puntos, otorgándote claridad y sabiduría."
     };
   }
   
   const intelligenceGain = Math.round((pureData.pureza / 100) * (pureData.rango === "arcangel" ? 0.20 : 0.15) * intelligenceValue);
   return {
     gain: intelligenceGain,
-    description: "✨ Pureza Divina: Tu corazón puro y bondadoso eleva tu consciencia. El Ki Puro fortalece tu mente con claridad celestial, aumentando tu inteligencia en " + intelligenceGain + " puntos."
+    description: "Pureza Divina: Tu corazón puro y bondadoso eleva tu consciencia. El Ki Puro fortalece tu mente con claridad celestial, aumentando tu inteligencia en " + intelligenceGain + " puntos."
   };
 }

@@ -53,16 +53,16 @@ function applySpiritCopy(baseStats, spiritData){
 
 function getSpiritWarning(tipo){
   if(tipo === "normal"){
-    return "⚠️ VULNERABILIDAD CRÍTICA: Como espíritu, eres extremadamente vulnerable al Ki Dimensional. El contacto directo con esta energía puede destruir tu esencia por completo. Evita enfrentamientos con usuarios de Ki Dimensional a toda costa.";
+    return "VULNERABILIDAD CRÍTICA: Como espíritu, eres extremadamente vulnerable al Ki Dimensional. El contacto directo con esta energía puede destruir tu esencia por completo. Evita enfrentamientos con usuarios de Ki Dimensional a toda costa.";
   }
   if(tipo === "anexion"){
-    return "⚠️ PRECAUCIÓN: Aunque la Anexión te ha fortalecido considerablemente, sigues siendo vulnerable al Ki Dimensional. Tu resistencia es mayor que un espíritu normal, pero el riesgo de destrucción persiste.";
+    return "PRECAUCIÓN: Aunque la Anexión te ha fortalecido considerablemente, sigues siendo vulnerable al Ki Dimensional. Tu resistencia es mayor que un espíritu normal, pero el riesgo de destrucción persiste.";
   }
-  return "✓ TOLERANCIA PARCIAL: Como Entidad, has desarrollado una resistencia única al Ki Dimensional. Puedes tolerar niveles bajos de exposición, pero sigues siendo vulnerable a concentraciones altas.";
+  return "TOLERANCIA PARCIAL: Como Entidad, has desarrollado una resistencia única al Ki Dimensional. Puedes tolerar niveles bajos de exposición, pero sigues siendo vulnerable a concentraciones altas.";
 }
 
 function getEntityCognitiveAnalysis(){
-  return "🌑 Perfil de La Entidad: Tu naturaleza como ser incompleto, carente de vida y alma, ha alterado fundamentalmente tu cognición. La corrupción de tu forma no viva no deteriora tu mente, sino que la transforma en algo antinatural. Operas fuera de los parámetros normales de inteligencia mortal, con una consciencia distorsionada que procesa información de maneras incomprensibles para los vivos. Tu mente corrupta es a la vez tu maldición y tu mayor ventaja.";
+  return "Perfil de La Entidad: Tu naturaleza como ser incompleto, carente de vida y alma, ha alterado fundamentalmente tu cognición. La corrupción de tu forma no viva no deteriora tu mente, sino que la transforma en algo antinatural. Operas fuera de los parámetros normales de inteligencia mortal, con una consciencia distorsionada que procesa información de maneras incomprensibles para los vivos. Tu mente corrupta es a la vez tu maldición y tu mayor ventaja.";
 }
 
 function calculateEntityAverage(baseStats, spiritData){

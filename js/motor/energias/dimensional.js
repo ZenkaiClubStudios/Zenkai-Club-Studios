@@ -58,22 +58,22 @@ function getMagicRiskDescription(control, tipo){
   
   if(control <= 40){
     if(isDestructive){
-      return "⚠️ PELIGRO EXTREMO: Tu control sobre la Magia Destructiva es peligrosamente bajo. El Ki Dimensional fluye sin restricción a través de tu cuerpo, causando daño masivo a tus células. La muerte por colapso dimensional es casi inevitable si continúas usando magia en este estado.";
+      return "PELIGRO EXTREMO: Tu control sobre la Magia Destructiva es peligrosamente bajo. El Ki Dimensional fluye sin restricción a través de tu cuerpo, causando daño masivo a tus células. La muerte por colapso dimensional es casi inevitable si continúas usando magia en este estado.";
     }
-    return "⚠️ PELIGRO CRÍTICO: Tu bajo control sobre la Magia Constante te expone a niveles peligrosos de Ki Dimensional. Tu cuerpo no está preparado para manejar esta energía. Existe un riesgo muy alto de daño permanente o muerte por exposición prolongada.";
+    return "PELIGRO CRÍTICO: Tu bajo control sobre la Magia Constante te expone a niveles peligrosos de Ki Dimensional. Tu cuerpo no está preparado para manejar esta energía. Existe un riesgo muy alto de daño permanente o muerte por exposición prolongada.";
   }
   
   if(control <= 70){
     if(isDestructive){
-      return "⚠️ RIESGO ALTO: Tu control moderado sobre la Magia Destructiva reduce el peligro, pero sigues expuesto a daño considerable. El Ki Dimensional todavía puede dañar tu cuerpo seriamente. Se recomienda extrema precaución y entrenamiento adicional.";
+      return "RIESGO ALTO: Tu control moderado sobre la Magia Destructiva reduce el peligro, pero sigues expuesto a daño considerable. El Ki Dimensional todavía puede dañar tu cuerpo seriamente. Se recomienda extrema precaución y entrenamiento adicional.";
     }
-    return "⚠️ RIESGO MODERADO: Con control moderado, puedes manejar la Magia Constante con cierta seguridad, pero aún existe riesgo de daño. El uso prolongado puede causar fatiga extrema y daño acumulativo. Procede con cautela.";
+    return "RIESGO MODERADO: Con control moderado, puedes manejar la Magia Constante con cierta seguridad, pero aún existe riesgo de daño. El uso prolongado puede causar fatiga extrema y daño acumulativo. Procede con cautela.";
   }
   
   if(isDestructive){
-    return "⚠️ RIESGO PRESENTE: Aunque tu control es alto, la Magia Destructiva SIEMPRE conlleva riesgo mortal. Has minimizado el peligro significativamente, pero la exposición al Ki Dimensional nunca es 100% segura. Un maestro verdadero, pero aún mortal.";
+    return "RIESGO PRESENTE: Aunque tu control es alto, la Magia Destructiva SIEMPRE conlleva riesgo mortal. Has minimizado el peligro significativamente, pero la exposición al Ki Dimensional nunca es 100% segura. Un maestro verdadero, pero aún mortal.";
   }
-  return "✓ RIESGO BAJO: Tu alto control sobre la Magia Constante te permite usarla de forma relativamente segura. El riesgo de muerte es mínimo, aunque la exposición prolongada sigue requiriendo precaución. Has alcanzado un nivel de dominio respetable.";
+  return "RIESGO BAJO: Tu alto control sobre la Magia Constante te permite usarla de forma relativamente segura. El riesgo de muerte es mínimo, aunque la exposición prolongada sigue requiriendo precaución. Has alcanzado un nivel de dominio respetable.";
 }
 
 function applyMagicBoost(val, statName, magia) {

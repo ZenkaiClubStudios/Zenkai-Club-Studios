@@ -26,13 +26,12 @@ function vistaFicha(app, id){
         '<div class="panel radar-panel radar"><div class="r-caja"><div class="aura" data-s="aura" aria-hidden="true"></div><div data-s="radar"></div></div><div data-s="radarPie"></div></div>' +
         '<div class="panel stats"><h3>Estadísticas</h3><table data-s="stats"></table></div>' +
       "</header>" +
-      '<section class="panel rank-description" data-s="descripcion"></section>' +
-      '<div data-s="almas"></div>' +
-      '<div class="rejilla-ki"><div data-s="vacio">' + panelVacio(p) + "</div>" +
-        '<div data-s="cognitivo"></div><div data-s="dorado"></div><div data-s="demonio"></div><div data-s="purgatorio"></div>' +
-        '<div data-s="magia"></div><div data-s="espiritual"></div><div data-s="puro"></div></div>' +
-      '<section class="panel ki-comparison-chart" data-s="comparativa"></section>' +
-      '<div class="enlaces" data-s="enlaces"></div>' +
+      '<div class="exp-claves" data-s="claves"></div>' +
+      '<div data-s="origen"></div>' +
+      '<div class="exp-rejilla"><div data-s="vacio">' + panelVacio(p) + "</div>" +
+        '<div data-s="dorado"></div><div data-s="demonio"></div><div data-s="purgatorio"></div><div data-s="magia"></div>' +
+        '<div data-s="espiritual"></div><div data-s="puro"></div><div data-s="mente"></div><div data-s="xrango"></div></div>' +
+      '<div class="exp-enlaces" data-s="enlaces"></div>' +
     "</article>";
 
   const ficha = app.querySelector(".ficha");
@@ -41,6 +40,8 @@ function vistaFicha(app, id){
   // Solo se toca el DOM de la sección que realmente cambió
   const poner = (n, html) => { if(cache[n] !== html){ cache[n] = html; s(n).innerHTML = html; } };
   const ocultas = new Set();
+  const registro = Expediente.registro();
+  const abrirInformes = Expediente.activar(ficha);
   let firmaRadar = "";
 
   function pintar(){
@@ -52,18 +53,13 @@ function vistaFicha(app, id){
     s("kiDim").className = "ki-display" + (e.hasVoid ? " devoured" : e.hasGold ? " dorado" : p.kiDimensional >= 5 ? " active" : "");
     poner("kiDim", textoKiDimensional(p, e));
     poner("stats", htmlStats(f));
-    poner("descripcion", htmlDescripcionRango(f));
-    poner("almas", panelAlmas(p, f));
-    poner("cognitivo", panelCognitivo(p, f));
-    poner("dorado", panelDorado(p, f));
-    poner("demonio", panelDemonio(p, f));
-    poner("purgatorio", panelPurgatorio(p, f));
-    poner("magia", panelMagia(p, f));
-    poner("espiritual", panelEspiritual(p, f));
-    poner("puro", panelPuro(p, f));
-    poner("comparativa", htmlComparativa(calcularComparativa(p)));
+    poner("claves", Expediente.claves(p, f, registro));
+    poner("origen", Expediente.origen(p, f));
+    ["dorado", "demonio", "purgatorio", "magia", "espiritual", "puro", "mente"].forEach(n => poner(n, Expediente[n](p, f)));
+    poner("xrango", Expediente.rango(p, f, registro));
     poner("enlaces", htmlEnlaces(p, f));
     actualizarVacio(s("vacio"), p);
+    abrirInformes();
 
     s("aura").className = "aura aura-" + f.rango.cls + (e.hasVoid && p.kiVacio.carga > 60 ? " aura-vacio" : "");
     const series = seriesRadar(p, e);

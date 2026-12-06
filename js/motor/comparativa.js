@@ -84,27 +84,27 @@ function nivelAmenaza(p, lista, dominante){
   if(dominante.mago){
     const control = p.magia.control, kd = p.kiDimensional;
     if(p.magia.tipo === "destructiva"){
-      if(kd >= 70 && control >= 70) return r("critical", "☠ CRÍTICO - Maestro Destructivo");
-      if(control < 40) return r("critical", "☠ CRÍTICO - Autodestructivo");
-      if(control < 70) return r("dangerous", "⚠ PELIGROSO - Volátil");
-      return r("dangerous", "⚠ PELIGROSO - Letal Controlado");
+      if(kd >= 70 && control >= 70) return r("critical", "CRÍTICO - Maestro Destructivo");
+      if(control < 40) return r("critical", "CRÍTICO - Autodestructivo");
+      if(control < 70) return r("dangerous", "PELIGROSO - Volátil");
+      return r("dangerous", "PELIGROSO - Letal Controlado");
     }
-    if(control < 30) return r("moderate", "⚡ MODERADO - Inestable");
-    if(control < 60) return r("moderate", "⚡ MODERADO");
-    if(kd >= 70 && control >= 70) return r("dangerous", "⚠ PELIGROSO - Mago Experto");
-    if(kd >= 50 && control >= 80) return r("moderate", "⚡ MODERADO - Controlado");
-    return r("stable", "✓ Estable");
+    if(control < 30) return r("moderate", "MODERADO - Inestable");
+    if(control < 60) return r("moderate", "MODERADO");
+    if(kd >= 70 && control >= 70) return r("dangerous", "PELIGROSO - Mago Experto");
+    if(kd >= 50 && control >= 80) return r("moderate", "MODERADO - Controlado");
+    return r("stable", "Estable");
   }
 
-  if(p.kiVacio.active && p.kiVacio.carga > 70) return r("critical", "☠ CRÍTICO");
+  if(p.kiVacio.active && p.kiVacio.carga > 70) return r("critical", "CRÍTICO");
   const max = Math.max(0, ...lista.filter(k => k.tipo !== "base").map(k => k.valor));
   const total = (p.kiDimensional >= 5 ? calculateKiBoost(p.kiDimensional, p.magia) : 0) +
                 (p.kiDemonio >= 5 ? calculateDemonBoost(p.kiDemonio) : 0) +
                 (p.kiPurgatorio >= 5 ? calculatePurgatoryBoost(p.kiPurgatorio) : 0);
-  if(max >= 80 || total >= 100) return r("critical", "☠ CRÍTICO");
-  if(max >= 70 || total >= 70) return r("dangerous", "⚠ PELIGROSO");
-  if(max >= 40 || total >= 40) return r("moderate", "⚡ MODERADO");
-  return r("stable", "✓ Estable");
+  if(max >= 80 || total >= 100) return r("critical", "CRÍTICO");
+  if(max >= 70 || total >= 70) return r("dangerous", "PELIGROSO");
+  if(max >= 40 || total >= 40) return r("moderate", "MODERADO");
+  return r("stable", "Estable");
 }
 
 function calcularComparativa(p){
@@ -115,7 +115,7 @@ function calcularComparativa(p){
   if(dominante.mago){
     const destructiva = p.magia.tipo === "destructiva";
     descripcion += " <strong>Tipo:</strong> Magia " + (destructiva ? "Destructiva" : "Constante") + ". <strong>Control:</strong> " + p.magia.control + "%.";
-    if(destructiva) descripcion += " ⚠ Alta exposición al Ki Dimensional, daña al usuario.";
+    if(destructiva) descripcion += " Alta exposición al Ki Dimensional, daña al usuario.";
   }
   return {
     barras: barrasKi(p),

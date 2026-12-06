@@ -1,16 +1,5 @@
-/* Paneles de energías (Ki), almas y comparativa */
-.rejilla-ki{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:16px; align-items:start; }
-.rejilla-ki > :empty, [data-s="almas"]:empty{ display:none; }
-.rejilla-ki > div > .panel{ height:100%; }
-
-.ki-panel{ text-align:center; background:linear-gradient(160deg, var(--tinte), var(--panel) 75%); border-color:var(--borde); }
-.dato{ font-size:16px; }
-.dato.fuerte{ font-weight:700; color:var(--acento); }
-.caja{ margin-top:10px; padding:10px; background:rgba(0,0,0,.3); border:1px solid var(--borde); }
-.medidor{ height:16px; margin:10px 0; background:rgba(0,0,0,.5); border:1px solid var(--borde, var(--linea)); overflow:hidden; }
-.medidor > div{ height:100%; animation:llenar .6s ease-out; transform-origin:left; }
-@keyframes llenar{ from{ transform:scaleX(0); } }
-
+/* Colores de cada energía, panel del Vacío y nivel de amenaza */
+.ki-panel{ background:linear-gradient(160deg, var(--tinte), var(--panel) 75%); border-color:var(--borde); }
 .demon-ki-display{ --acento:#ff5a6e; --borde:rgba(220,20,60,.55); --tinte:rgba(139,0,0,.38); }
 .purgatory-ki-display{ --acento:#a7d1ff; --borde:rgba(80,140,255,.5); --tinte:rgba(30,60,160,.35); }
 .void-ki-display{ --acento:#ffa050; --borde:rgba(255,140,0,.6); --tinte:rgba(60,28,0,.5); }
@@ -22,69 +11,18 @@
 .pure-display.normal{ --acento:#fff0b4; --borde:rgba(255,220,150,.55); --tinte:rgba(255,230,160,.17); }
 .pure-display.purgatorio{ --acento:#b4dcff; --borde:rgba(150,200,255,.55); --tinte:rgba(150,200,255,.18); }
 .pure-display.maligno{ --acento:#ff7878; --borde:rgba(255,60,60,.65); --tinte:rgba(139,0,0,.42); }
-.devoured{ opacity:.45; }
 
-.demon-ki-bar{ background:linear-gradient(90deg,#dc143c,#ff6464); }
-.purgatory-ki-bar{ background:linear-gradient(90deg,#1e3cc8,#3c78ff); }
-.magic-control-bar{ background:#8a2be2; }
-.entity-control-bar{ background:linear-gradient(90deg,#8a2be2,#ba55d3); }
-.pure-purity-bar{ background:linear-gradient(90deg,#ffdc96,#fff); }
-.pure-corruption-bar{ background:linear-gradient(90deg,#8b0000,#f00,#fff); }
+.dato{ font-size:16px; font-weight:700; color:var(--acento); }
+.medidor{ height:16px; margin:10px 0; background:rgba(0,0,0,.5); border:1px solid var(--borde, var(--linea)); overflow:hidden; }
+.medidor > div{ height:100%; animation:llenar .6s ease-out; transform-origin:left; }
+@keyframes llenar{ from{ transform:scaleX(0); } }
 .void-ki-bar{ background:linear-gradient(90deg,#141414,#ff6400,#ff8c00); transition:width .3s; }
 .void-ki-bar.auto-regulating{ background:linear-gradient(90deg,#8b0000,#f00,#dc1414); animation:parpadeo .8s ease-in-out infinite; }
 @keyframes parpadeo{ 50%{ opacity:.65; } }
 .control{ display:block; text-align:left; font-weight:600; color:#ffbe82; margin:12px 0; }
 .control input{ width:100%; accent-color:#ff8c00; margin-top:6px; }
 
-.cognitive-profile{ text-align:center; }
-.cognitive-profile.high-intelligence{ --acento:#ff7bff; border-color:rgba(144,0,255,.5); background:linear-gradient(160deg, rgba(144,0,255,.2), var(--panel) 75%); }
-.aviso{ margin-top:12px; padding:10px 12px; font-size:15px; background:rgba(255,200,100,.1); border:1px solid rgba(255,200,100,.35); }
-.aviso strong{ display:block; }
-.aviso-demonio, .pure-warning.corrupted{ background:rgba(139,0,0,.22); border-color:rgba(255,50,70,.45); color:#ffaaaa; }
-.aviso-purgatorio, .pure-warning.purgatorio{ background:rgba(50,100,200,.18); border-color:rgba(100,160,255,.45); color:#c4e2ff; }
-.aviso-vacio{ background:rgba(139,50,0,.28); border-color:rgba(255,100,0,.5); color:#ffbb88; }
-.magic-warning{ background:rgba(255,0,0,.13); border-color:rgba(255,50,50,.55); color:#ff9c9c; }
-.magic-warning.moderate{ background:rgba(255,140,0,.13); border-color:rgba(255,140,0,.55); color:#ffc08c; }
-.magic-warning.high{ background:rgba(255,200,0,.1); border-color:rgba(255,200,0,.45); color:#ffe3a0; }
-.spirit-warning{ background:rgba(255,100,100,.12); border-color:rgba(255,100,100,.35); color:#ffaaaa; }
-
-.soul-control{ text-align:center; }
-.soul-control p{ max-width:80ch; margin-inline:auto; font-style:italic; }
-.soul-control.infernal{ --acento:#ff5555; border-color:rgba(255,0,0,.55); background:linear-gradient(135deg, rgba(139,0,0,.45), var(--panel)); }
-.soul-control.purgatory{ --acento:#7ec8ff; border-color:rgba(100,180,255,.55); background:linear-gradient(135deg, rgba(40,80,200,.38), var(--panel)); }
-.soul-control.celestial{ --acento:#fff8dc; border-color:rgba(255,240,180,.65); background:linear-gradient(135deg, rgba(255,240,180,.2), var(--panel)); }
-
-.ki-comparison-chart{ display:grid; grid-template-columns:minmax(0, 340px) 1fr; gap:20px; }
-.ki-chart-unknown{ grid-column:1/-1; text-align:center; font:900 72px var(--titulo); color:#8b8fa8; }
-.ki-bars-container{ display:flex; justify-content:space-around; align-items:flex-end; gap:12px; }
-.ki-bar-column{ flex:1; max-width:90px; display:flex; flex-direction:column; align-items:center; }
-.ki-stacked-container{ width:100%; height:200px; display:flex; flex-direction:column-reverse; background:rgba(0,0,0,.45); border:1px solid var(--linea); overflow:hidden; }
-.ki-base-section, .ki-boost-section{ display:flex; align-items:center; justify-content:center; font:700 13px var(--titulo); color:#fff; text-shadow:0 0 4px #000, 0 0 4px #000; min-height:22px; }
-.ki-base-section{ background:linear-gradient(#00c8ff,#0072cc); }
-.ki-boost-dimensional{ background:linear-gradient(#ffdc00,#d9a800); }
-.ki-boost-demon{ background:linear-gradient(#ff5050,#dc143c); }
-.ki-boost-purgatory{ background:linear-gradient(#64a0ff,#3c6ee6); }
-.ki-boost-void{ background:linear-gradient(#ff8c00,#e65c00); }
-.ki-boost-pure{ background:linear-gradient(#fffedc,#e6d596); }
-.ki-boost-pure-maligno{ background:linear-gradient(#ff3232,#a00000); }
-.ki-boost-pure-purgatorio{ background:linear-gradient(#96d2ff,#5aa6e6); }
-.ki-bar-label{ margin-top:8px; text-align:center; font-weight:700; font-size:13px; line-height:1.2; min-height:48px; }
-.ki-info-panels{ display:flex; flex-direction:column; gap:12px; justify-content:center; }
-.ki-dependency-box{ position:relative; overflow:hidden; text-align:center; padding:16px; border:1px solid var(--linea); background:rgba(0,0,0,.35); }
-.ki-dependency-title{ color:var(--suave); text-transform:uppercase; letter-spacing:2px; font-size:13px; font-weight:700; }
-.ki-dependency-text{ font-size:19px; font-weight:700; margin:6px 0; }
-.ki-type-highlight{ display:inline-block; text-shadow:0 0 12px currentColor; }
-.ki-type-demon{ color:#ff4444; } .ki-type-purgatory{ color:#96c8ff; } .ki-type-void{ color:#ff8c00; } .ki-type-dimensional{ color:#ffeb3b; }
-.ki-type-magic{ color:#ff69b4; } .ki-type-pure{ color:#fff8dc; } .ki-type-pure-maligno{ color:#ff4444; } .ki-type-pure-purgatory{ color:#a7d8ff; } .ki-type-base{ color:#00ffff; }
-.ki-description-text{ color:var(--suave); font-size:15px; }
-.ki-threat-box{ text-align:center; padding:16px; font:700 15px var(--titulo); border:2px solid currentColor; background:rgba(0,0,0,.4); }
 .ki-threat-stable{ color:#66ff99; } .ki-threat-moderate{ color:#ffcc44; } .ki-threat-dangerous{ color:#ff4444; } .ki-threat-critical{ color:#ff0080; }
-@media (max-width:720px){ .ki-comparison-chart{ grid-template-columns:1fr; } }
 
 /* Poder Dorado */
 .gold-display{ --acento:#ffd76a; --borde:rgba(255,190,40,.65); --tinte:rgba(190,130,0,.32); }
-.gold-ki-bar{ background:linear-gradient(90deg,#b8860b,#ffd700 60%,#fff3b0); }
-.aviso-dorado{ background:rgba(190,130,0,.2); border-color:rgba(255,200,60,.5); color:#ffe9a8; }
-.aviso s, .ki-bar-label s, .ki-dependency-text s{ color:#8b8fa8; text-decoration-thickness:2px; }
-.ki-boost-dorado{ background:linear-gradient(#ffd54a,#b8860b); }
-.ki-type-dorado{ color:#ffd76a; }

@@ -66,7 +66,7 @@ cargarPersonajes([
 {"creador":"Noltem","id":"garou-el-cazador-de-heroes","name":"Garou - El cazador de heroes","stats":[124,103,118,119,100,140,48]},
 {"creador":"Ari192010","id":"azrael-el-guerrero","name":"Azrael - El guerrero","stats":[87,70,91,80,76,90,44]},
 {"creador":"Kimsito","id":"zuki-el-rey-de-una-dimension","name":"Zuki - El Rey de una Dimension","stats":[46,36,32,27,75,32,48],"kiDimensional":9,"magia":{"active":true,"control":80,"tipo":"constante"}},
-{"creador":";))","id":"kamari-nino-mago","name":"Kamari - Niño Mago","stats":[20,17,15,13,64,16,42],"kiDimensional":10,"magia":{"active":false,"control":68,"tipo":"constante"}},
+{"creador":";))","id":"kamari-nino-mago","name":"Kamari - Niño Mago","stats":[20,17,15,13,64,16,42],"kiDimensional":10,"magia":{"active":true,"control":68,"tipo":"constante"}},
 {"creador":"Americano","id":"khuni-el-principe-del-infierno","name":"Khuni - El Principe del Infierno","stats":[150,142,200,181,93,173,40],"kiDimensional":3,"kiDemonio":95},
 {"creador":"Desconocido","id":"tiempo-el-segundo-primordial","name":"Tiempo - El Segundo Primordial","stats":[67,98,91,67,78,58,51],"kiDimensional":18},
 {"creador":"MasterToxic","id":"vulcan-veterano-de-guerra","name":"Vulcan - Veterano de Guerra","stats":[78,79,93,47,80,91,47],"kiPurgatorio":86},
